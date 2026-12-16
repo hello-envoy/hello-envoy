@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <script
       async
@@ -17,36 +17,36 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Describe the wedding once. Envoy finds contacts by category, helps you plan in Chat, and drafts outreach you approve and send via Gmail or Outlook."
+      content="Keep each wedding's project, budget, tasks, inbox, and contacts in one place, and email from your own Gmail or Outlook. You approve every send."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hello-envoy.com/wedding-planners" />
     <meta
       property="og:title"
-      content="Envoy for wedding planners — Plan every vendor from your inbox."
+      content="Envoy for Wedding Planners | Run Every Wedding in One Place"
     />
     <meta
       property="og:description"
-      content="Describe the wedding once. Envoy finds contacts by category, helps you plan in Chat, and drafts outreach you approve and send via Gmail or Outlook."
+      content="Keep each wedding's project, budget, tasks, inbox, and contacts in one place, and email from your own Gmail or Outlook. You approve every send."
     />
     <meta property="og:image" content="https://hello-envoy.com/og-image.png" />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
     <meta
       property="og:image:alt"
-      content="Envoy for wedding planners — Plan every vendor from your inbox."
+      content="Envoy for Wedding Planners | Run Every Wedding in One Place"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Envoy for wedding planners — Plan every vendor from your inbox."
+      content="Envoy for Wedding Planners | Run Every Wedding in One Place"
     />
     <meta
       name="twitter:description"
-      content="Describe the wedding once. Envoy finds contacts by category, helps you plan in Chat, and drafts outreach you approve and send via Gmail or Outlook."
+      content="Keep each wedding's project, budget, tasks, inbox, and contacts in one place, and email from your own Gmail or Outlook. You approve every send."
     />
     <meta name="twitter:image" content="https://hello-envoy.com/og-image.png" />
-    <title>Envoy for wedding planners — Plan every vendor from your inbox.</title>
+    <title>Envoy for Wedding Planners | Run Every Wedding in One Place</title>
     <link rel="canonical" href="https://hello-envoy.com/wedding-planners" />
 
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -54,25 +54,28 @@
 
     <link rel="preconnect" href="https://fonts.bunny.net" />
     <link
-      href="https://fonts.bunny.net/css?family=cormorant-garamond:500,600,700|libre-franklin:400,500,600,700&display=swap"
+      href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700&display=swap"
       rel="stylesheet"
     />
 
     <style>
       :root {
-        --color-ink: #1a1614;
-        --color-gold: #6f5424;
-        --color-gold-line: #9a7b3c;
-        --color-bg: #f6f1e8;
-        --color-paper: #fffcf7;
-        --color-text: #1a1614;
-        --color-muted: #5c534c;
-        --color-border: rgba(26, 22, 20, 0.14);
-        --font: "Libre Franklin", system-ui, -apple-system, sans-serif;
-        --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --color-primary: #003fb3;
+        --color-primary-mid: #7191f7;
+        --color-primary-light: #dde7fe;
+        --color-primary-soft: rgba(113, 145, 247, 0.18);
+        --color-bg: #061228;
+        --color-text: #dde7fe;
+        --color-muted: rgba(221, 231, 254, 0.72);
+        --color-border: rgba(221, 231, 254, 0.14);
+        --color-ink: #061228;
+        --color-light: #e7eefc;
+        --color-light-muted: rgba(6, 18, 40, 0.72);
+        --font: "Instrument Sans", system-ui, -apple-system, sans-serif;
         --radius: 0.5rem;
         --panel-pad: clamp(20px, 5vw, 40px);
-        --header-h: 72px;
+        --header-h: 76px;
+        --max: 1120px;
       }
 
       *,
@@ -82,23 +85,58 @@
       }
 
       html {
-        color-scheme: light;
         scroll-behavior: smooth;
+        color-scheme: dark;
       }
 
       body {
         margin: 0;
         font-family: var(--font);
         color: var(--color-text);
-        background: var(--color-bg);
+        background:
+          radial-gradient(1000px 620px at 85% -10%, rgba(125, 211, 252, 0.28), transparent 55%),
+          radial-gradient(820px 560px at 8% 12%, rgba(0, 63, 179, 0.55), transparent 52%),
+          var(--color-bg);
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
-        overflow-x: hidden;
+      }
+
+      #shader-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      #shader-bg > div,
+      #shader-bg canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -48px;
+        z-index: 200;
+        padding: 10px 14px;
+        background: var(--color-primary);
+        color: #fff;
+        border-radius: var(--radius);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .skip:focus {
+        top: 12px;
       }
 
       .site-header {
-        position: sticky;
+        position: fixed;
         top: 0;
+        left: 0;
+        right: 0;
         z-index: 100;
         display: flex;
         align-items: center;
@@ -106,13 +144,23 @@
         gap: 16px;
         min-height: var(--header-h);
         padding: 14px var(--panel-pad);
-        background: var(--color-bg);
-        border-bottom: 1px solid var(--color-border);
+        background: transparent;
+        border-bottom: 1px solid transparent;
+        transition:
+          background 0.3s ease,
+          border-color 0.3s ease,
+          backdrop-filter 0.3s ease;
+      }
+
+      .site-header.is-scrolled {
+        background: rgba(6, 18, 40, 0.88);
+        border-bottom-color: var(--color-border);
+        backdrop-filter: blur(16px);
       }
 
       .logo-link {
         display: block;
-        width: clamp(120px, 28vw, 168px);
+        width: clamp(120px, 22vw, 156px);
         aspect-ratio: 1024 / 255;
         background-color: var(--color-text);
         -webkit-mask-image: url("../envoy-logo.png");
@@ -126,27 +174,9 @@
       }
 
       .logo-link:focus-visible {
-        outline: 2px solid var(--color-gold);
+        outline: 2px solid var(--color-primary-mid);
         outline-offset: 4px;
         border-radius: 2px;
-      }
-
-      .header-cta {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-6px);
-        transition:
-          opacity 0.25s ease,
-          transform 0.25s ease,
-          visibility 0.25s ease;
-      }
-
-      .site-header.is-cta-visible .header-cta {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: none;
       }
 
       .page {
@@ -154,77 +184,98 @@
         z-index: 2;
       }
 
-      .section {
-        padding: clamp(64px, 9vw, 104px) var(--panel-pad);
+      .band {
+        position: relative;
       }
 
-      .section-inner {
-        width: 100%;
-        max-width: 960px;
+      .band-light {
+        background: var(--color-light);
+        color: var(--color-ink);
+      }
+
+      .band-dark {
+        background: #071428;
+        color: var(--color-text);
+      }
+
+      .wrap {
+        width: min(var(--max), calc(100% - 2 * var(--panel-pad)));
         margin: 0 auto;
-      }
-
-      .hero {
-        padding-top: clamp(72px, 12vw, 120px);
-        padding-bottom: clamp(72px, 10vw, 112px);
-        text-align: center;
-      }
-
-      .hero .section-inner {
-        max-width: 820px;
-      }
-
-      .center {
-        text-align: center;
       }
 
       .eyebrow {
         display: block;
-        font-family: var(--font);
         font-size: 12px;
         font-weight: 600;
         letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: var(--color-gold);
+        color: var(--color-primary-mid);
         margin-bottom: 16px;
+      }
+
+      .band-light .eyebrow {
+        color: var(--color-primary);
       }
 
       h1,
       h2,
-      h3,
-      .brief-panel p {
-        font-family: var(--font-display);
-        font-weight: 500;
-        letter-spacing: -0.02em;
-        line-height: 1.05;
+      h3 {
+        font-family: var(--font);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.02;
         margin: 0;
+        text-wrap: balance;
       }
 
       h1 {
-        font-size: clamp(2.7rem, 6.4vw, 4.25rem);
-        margin-bottom: 20px;
+        font-size: clamp(3.15rem, 7.4vw, 6.35rem);
+        letter-spacing: -0.045em;
+        line-height: 0.96;
+        margin-bottom: 22px;
       }
 
       h2 {
-        font-size: clamp(2.05rem, 4.4vw, 2.9rem);
-        margin-bottom: 28px;
+        font-size: clamp(2.35rem, 4.8vw, 4.15rem);
+        margin-bottom: 18px;
+      }
+
+      h3 {
+        font-size: clamp(1.35rem, 2vw, 1.7rem);
+        letter-spacing: -0.03em;
+        line-height: 1.15;
       }
 
       .lead {
-        font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+        font-size: clamp(1.05rem, 2.2vw, 1.28rem);
         color: var(--color-muted);
-        margin: 0 auto;
-        max-width: 46rem;
-        line-height: 1.65;
+        margin: 0;
+        max-width: 42rem;
+        line-height: 1.6;
       }
 
-      .cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 36px;
+      .band-light .lead,
+      .band-light .point-list,
+      .band-light .card p {
+        color: var(--color-light-muted);
+      }
+
+      .lead strong,
+      .point-list strong,
+      .rail strong,
+      .card strong {
+        font-weight: 600;
+      }
+
+      .band-dark strong,
+      .hero strong,
+      .close strong,
+      .band-trust strong {
+        color: #fff;
+      }
+
+      .band-light strong {
+        color: var(--color-ink);
       }
 
       .btn {
@@ -238,10 +289,11 @@
         font-size: 14px;
         text-decoration: none;
         border-radius: var(--radius);
-        padding: 12px 18px;
+        padding: 10px 18px;
         position: relative;
         overflow: hidden;
         isolation: isolate;
+        white-space: nowrap;
       }
 
       .btn::before {
@@ -262,216 +314,730 @@
       }
 
       .btn-primary {
-        background: var(--color-gold);
-        border: 1px solid var(--color-ink);
+        background: var(--color-primary);
+        border: 1px solid var(--color-border);
       }
 
       .btn-primary::before {
-        background: var(--color-ink);
+        background: #061228;
       }
 
       .btn-primary span {
-        color: var(--color-bg);
+        color: #fff;
       }
 
       .btn-primary:hover::before {
         transform: translate3d(100%, 0, 0);
       }
 
-      .btn-secondary {
-        background: var(--color-paper);
-        border: 1px solid var(--color-ink);
-      }
-
-      .btn-secondary::before {
-        background: rgba(26, 22, 20, 0.06);
-      }
-
-      .btn-secondary span {
-        color: var(--color-ink);
-      }
-
-      .btn-secondary:hover::before {
-        transform: translate3d(100%, 0, 0);
-      }
-
       .btn:focus-visible {
-        outline: 2px solid var(--color-gold);
+        outline: 2px solid var(--color-primary-mid);
         outline-offset: 3px;
       }
 
       .btn-large {
-        padding: 14px 22px;
+        padding: 14px 28px;
         font-size: 15px;
       }
 
-      .pair {
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .fine-print {
+        margin: 16px auto 0;
+        font-size: 13px;
+        color: var(--color-muted);
+        max-width: 46ch;
+        line-height: 1.55;
+      }
+
+      .hero {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: calc(var(--header-h) + 28px) 0 0;
+        text-align: center;
+      }
+
+      .hero-copy {
+        width: min(980px, calc(100% - 2 * var(--panel-pad)));
+        margin: auto auto 28px;
+      }
+
+      .hero-copy .lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-stage {
+        width: min(980px, calc(100% - 2 * var(--panel-pad)));
+        margin: 12px auto -150px;
+        position: relative;
+        z-index: 4;
+        perspective: 1800px;
+      }
+
+      .browser {
+        transform: rotateX(9deg);
+        transform-origin: center top;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #0b1220;
+        border: 1px solid rgba(221, 231, 254, 0.22);
+        box-shadow:
+          0 40px 90px rgba(0, 0, 0, 0.48),
+          0 0 0 1px rgba(125, 211, 252, 0.14),
+          0 0 80px rgba(0, 63, 179, 0.35);
+        animation: floaty 8s ease-in-out infinite;
+      }
+
+      .browser-bar {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        padding: 12px 14px;
+        background: rgba(6, 18, 40, 0.92);
+      }
+
+      .browser-bar span {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgba(221, 231, 254, 0.28);
+      }
+
+      .browser-bar span:first-child {
+        background: #ff5f57;
+      }
+
+      .browser-bar span:nth-child(2) {
+        background: #febc2e;
+      }
+
+      .browser-bar span:nth-child(3) {
+        background: #28c840;
+      }
+
+      .browser img,
+      .frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: rotateX(9deg) translateY(0);
+        }
+        50% {
+          transform: rotateX(9deg) translateY(-8px);
+        }
+      }
+
+      .band-pad {
+        padding: clamp(88px, 11vw, 140px) 0;
+      }
+
+      .plan {
+        padding-top: clamp(190px, 22vw, 250px);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.15rem, 4.15vw, 3.55rem);
+        line-height: 1.2;
+      }
+
+      .hello-mark {
+        display: inline-block;
+        white-space: nowrap;
+        padding-bottom: 0.16em;
+        line-height: 1.15;
+        background-image:
+          linear-gradient(100deg, #7dd3fc 0%, #9eb6ff 48%, #dde7fe 100%),
+          linear-gradient(rgba(125, 211, 252, 0.85), rgba(125, 211, 252, 0.85));
+        background-size: 100% calc(100% - 0.14em), 100% 0.07em;
+        background-position: 0 0, 0 100%;
+        background-repeat: no-repeat;
+        -webkit-background-clip: text, border-box;
+        background-clip: text, border-box;
+        color: #c5dcff;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .plan-grid,
+      .doc-grid {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 16px;
+      }
+
+      .plan-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .doc-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .feature-copy .doc-grid {
+        grid-template-columns: 1fr;
+        margin-top: 22px;
+      }
+
+      .plan-tile,
+      .doc-grid li {
+        background: #fff;
+        border: 1px solid rgba(6, 18, 40, 0.06);
+        border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(6, 18, 40, 0.06);
+      }
+
+      .plan-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 22px 20px 24px;
+      }
+
+      .plan-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: rgba(0, 63, 179, 0.08);
+        color: var(--color-primary);
+      }
+
+      .plan-tile h3,
+      .doc-grid h3 {
+        margin: 4px 0 0;
+        font-size: 1.12rem;
+        line-height: 1.2;
+      }
+
+      .plan-tile p,
+      .doc-grid p {
+        margin: 0;
+        color: var(--color-light-muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .doc-grid li {
+        padding: 18px 16px 20px;
+      }
+
+      .section-shot {
+        margin-top: clamp(28px, 5vw, 72px);
+      }
+
+      .who-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .partner-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .partner-grid .card {
+        color: var(--color-ink);
+        height: 100%;
+      }
+
+      .partner-grid .card h3 {
+        font-size: 1.45rem;
+      }
+
+      .partner-grid .card p {
+        margin: 0 0 12px;
+      }
+
+      .partner-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .partner-list li {
+        position: relative;
+        padding-left: 16px;
+        color: var(--color-light-muted);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .partner-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--color-primary);
+      }
+
+      .partner-grid + .cta-row {
+        margin-top: 28px;
+      }
+
+      .card {
+        padding: clamp(28px, 3vw, 42px);
+        background: #fff;
+        color: var(--color-ink);
+        border-radius: 22px;
+        border: 1px solid rgba(6, 18, 40, 0.06);
+        box-shadow: 0 24px 50px rgba(6, 18, 40, 0.08);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+
+      .card h2,
+      .card h3 {
+        font-size: clamp(1.85rem, 2.6vw, 2.45rem);
+        margin-bottom: 14px;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 30px 60px rgba(6, 18, 40, 0.12);
+      }
+
+      .section-head {
+        max-width: 760px;
+        margin-bottom: clamp(28px, 4vw, 48px);
+      }
+
+      .rail {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .rail li {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 16px;
+        position: relative;
+        padding-bottom: 28px;
+      }
+
+      .rail li:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        left: 27px;
+        top: 60px;
+        bottom: 6px;
+        width: 2px;
+        background: linear-gradient(#7dd3fc, rgba(113, 145, 247, 0.15));
+      }
+
+      .num {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 18px;
+        color: #fff;
+        background: var(--color-primary);
+        border: 2px solid #7dd3fc;
+        box-shadow:
+          0 0 0 6px #071428,
+          0 0 22px rgba(125, 211, 252, 0.4);
+        position: relative;
+        z-index: 1;
+      }
+
+      .rail h3 {
+        margin: 8px 0 8px;
+      }
+
+      .rail p {
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 15.5px;
+        line-height: 1.6;
+        max-width: 62ch;
+      }
+
+      .step-aside {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(125, 211, 252, 0.45);
+        background: rgba(125, 211, 252, 0.1);
+        color: #bfe8ff;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .shot-follow {
+        margin: 12px 0 0;
+      }
+
+      .feature {
+        display: grid;
+        grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+      }
+
+      .workflow {
+        align-items: start;
+      }
+
+      .workflow .feature-copy {
+        background: #fff;
+        border: 1px solid rgba(0, 63, 179, 0.22);
+        border-radius: 22px;
+        padding: clamp(22px, 3vw, 36px);
+        box-shadow:
+          0 0 0 6px #dde7fe,
+          0 24px 50px rgba(6, 18, 40, 0.08);
+      }
+
+      .workflow-pill {
+        display: inline-block;
+        margin: 0 0 16px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 63, 179, 0.35);
+        background: #dde7fe;
+        color: #003fb3;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        line-height: 1.4;
+      }
+
+      .shot-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+      }
+
+      .feature.flip {
+        grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+      }
+
+      .feature.flip .feature-copy {
+        order: 2;
+      }
+
+      .feature.flip .frame {
+        order: 1;
+      }
+
+      .point-list {
+        margin: 22px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .point-list li {
+        position: relative;
+        padding-left: 22px;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--color-muted);
+      }
+
+      .point-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--color-primary-mid);
+        box-shadow: 0 0 0 4px var(--color-primary-soft);
+      }
+
+      .band-light .point-list li {
+        color: var(--color-light-muted);
+      }
+
+      .band-light .point-list li::before {
+        background: var(--color-primary);
+        box-shadow: 0 0 0 4px rgba(0, 63, 179, 0.12);
+      }
+
+      .frame {
+        margin: 0;
+        padding: 10px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28));
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 28px 60px rgba(6, 18, 40, 0.16);
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+
+      .band-dark .frame {
+        background: linear-gradient(180deg, rgba(125, 211, 252, 0.16), rgba(6, 18, 40, 0.2));
+        border-color: rgba(125, 211, 252, 0.22);
+        box-shadow:
+          0 34px 80px rgba(0, 0, 0, 0.42),
+          0 0 40px rgba(0, 63, 179, 0.2);
+      }
+
+      .frame img {
+        border-radius: 14px;
+      }
+
+      .frame:hover {
+        transform: translateY(-6px);
+      }
+
+      .band-trust {
+        background:
+          radial-gradient(720px 380px at 8% 0%, rgba(125, 211, 252, 0.28), transparent 60%),
+          radial-gradient(640px 360px at 100% 100%, rgba(113, 145, 247, 0.32), transparent 55%),
+          linear-gradient(165deg, #042a78 0%, #003fb3 46%, #061433 100%);
+        color: #fff;
+      }
+
+      .trust-grid {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 16px;
       }
 
-      .card-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        width: 100%;
-      }
-
-      .card {
-        padding: 22px 22px 24px;
-        background: var(--color-paper);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius);
-      }
-
-      .card h2,
-      .card h3 {
-        font-size: 1.55rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.15;
-        margin: 0 0 10px;
-      }
-
-      .card p {
-        margin: 0;
-        font-size: 15px;
-        color: var(--color-muted);
-        line-height: 1.6;
-      }
-
-      .step-list {
-        margin: 8px 0 0;
-        padding: 0;
-        list-style: none;
+      .trust-item {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        max-width: 680px;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 24px 22px 26px;
+        border-radius: 18px;
+        background: rgba(6, 18, 40, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(8px);
+        transition:
+          transform 0.3s ease,
+          background 0.3s ease,
+          border-color 0.3s ease;
       }
 
-      .step-list li {
-        position: relative;
-        display: grid;
-        grid-template-columns: 40px 1fr;
-        gap: 18px;
-        align-items: start;
-        padding: 18px 0 26px;
+      .trust-item:hover {
+        transform: translateY(-4px);
+        background: rgba(6, 18, 40, 0.42);
+        border-color: rgba(125, 211, 252, 0.55);
       }
 
-      .step-list li:not(:last-child)::before {
-        content: "";
-        position: absolute;
-        left: 19px;
-        top: 52px;
-        bottom: 0;
-        width: 1px;
-        background: var(--color-gold-line);
+      .trust-item h3 {
+        margin: 2px 0 0;
+        font-size: 1.22rem;
+        line-height: 1.2;
       }
 
-      .step-num {
-        position: relative;
-        z-index: 1;
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: var(--color-paper);
-        border: 1px solid var(--color-gold-line);
-        box-shadow: 0 0 0 6px var(--color-bg);
-        color: var(--color-gold);
-        font-weight: 700;
-        font-size: 14px;
-      }
-
-      .step-list h3 {
-        margin: 4px 0 8px;
-        font-size: 1.7rem;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-      }
-
-      .step-list p {
-        margin: 0;
-        font-size: 15px;
-        color: var(--color-muted);
-        line-height: 1.6;
-        max-width: 52ch;
-      }
-
-      .brief-panel {
-        width: min(100%, 820px);
-        margin: 4px auto 0;
-        padding: clamp(28px, 5vw, 48px);
+      .ai-approve {
+        margin: 36px auto 0;
         text-align: center;
-        background: var(--color-paper);
-        border: 1px solid var(--color-gold-line);
-        border-radius: calc(var(--radius) + 4px);
+        font-size: clamp(1.08rem, 2vw, 1.28rem);
+        letter-spacing: -0.02em;
       }
 
-      .brief-panel p {
+      .trust-icon {
+        flex: none;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+      }
+
+      .trust-item p {
+        margin: 2px 0 0;
+        font-size: 15.5px;
+        line-height: 1.55;
+        color: #fff;
+      }
+
+      .band-trust .lead,
+      .band-trust .eyebrow {
+        color: #d7e6ff;
+      }
+
+      .band-trust .eyebrow {
+        color: #b9d4ff;
+      }
+
+      .voice-stage {
+        margin-top: 8px;
+      }
+
+      .example-flag {
+        display: inline-block;
+        margin: 0 0 14px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 63, 179, 0.28);
+        background: rgba(0, 63, 179, 0.08);
+        color: var(--color-primary);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .voice-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .draft {
         margin: 0;
-        font-size: clamp(1.7rem, 3.2vw, 2.25rem);
-        font-weight: 500;
-        letter-spacing: -0.02em;
-        line-height: 1.25;
+        padding: 22px 22px 26px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(6, 18, 40, 0.08);
+        box-shadow: 0 16px 36px rgba(6, 18, 40, 0.05);
+        color: var(--color-light-muted);
+      }
+
+      .draft.is-yours {
+        background: #fff;
+        border-color: rgba(0, 63, 179, 0.4);
+        box-shadow:
+          0 24px 50px rgba(0, 63, 179, 0.14),
+          0 0 0 1px rgba(0, 63, 179, 0.08);
         color: var(--color-ink);
       }
 
-      .chip-row {
+      .draft-kicker {
+        margin: 0 0 14px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+      }
+
+      .draft.is-yours .draft-kicker {
+        color: var(--color-primary);
+      }
+
+      .draft-subject {
+        margin: 0 0 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--color-ink);
+      }
+
+      .draft-body,
+      .draft-sign {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.6;
+      }
+
+      .draft-sign {
+        margin-top: 14px;
+      }
+
+      .close {
+        min-height: 100dvh;
         display: flex;
-        flex-wrap: wrap;
+        align-items: center;
         justify-content: center;
-        gap: 8px;
-        margin: 28px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .chip-row li {
-        padding: 8px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--color-border);
-        background: var(--color-paper);
-        font-size: 14px;
-        line-height: 1.3;
-      }
-
-      .fine-print {
-        margin: 18px auto 0;
-        font-size: 13px;
-        color: var(--color-muted);
-        max-width: 52ch;
         text-align: center;
-        line-height: 1.55;
+        padding: calc(var(--header-h) + 48px) var(--panel-pad) 72px;
+        position: relative;
+        overflow: hidden;
       }
 
-      .quiet-card {
-        padding: 18px 16px;
-        text-align: center;
-        background: var(--color-paper);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius);
-        font-size: 15px;
-        line-height: 1.5;
+      .close::before {
+        content: "";
+        position: absolute;
+        width: min(820px, 90vw);
+        height: min(820px, 90vw);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 63, 179, 0.55), rgba(125, 211, 252, 0.12) 42%, transparent 68%);
+        filter: blur(8px);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .close-inner {
+        position: relative;
+        z-index: 1;
+        width: min(860px, 100%);
+      }
+
+      .close h2 {
+        font-size: clamp(3rem, 7vw, 5.6rem);
+        margin-bottom: 18px;
+        text-shadow: 0 8px 32px rgba(6, 18, 40, 0.45);
+      }
+
+      .close .lead {
+        text-shadow: 0 2px 16px rgba(6, 18, 40, 0.55);
+      }
+
+      .close .lead {
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .site-footer {
         position: relative;
         z-index: 2;
         border-top: 1px solid var(--color-border);
-        background: var(--color-bg);
+        background: rgba(6, 18, 40, 0.94);
+        backdrop-filter: blur(16px);
         padding: 28px var(--panel-pad) 32px;
       }
 
       .site-footer-inner {
-        max-width: 960px;
+        width: min(var(--max), 100%);
         margin: 0 auto;
         display: flex;
         flex-wrap: wrap;
@@ -491,11 +1057,11 @@
       }
 
       .footer-link:hover {
-        color: var(--color-gold);
+        color: var(--color-primary-mid);
       }
 
       .footer-link:focus-visible {
-        outline: 2px solid var(--color-gold);
+        outline: 2px solid var(--color-primary-mid);
         outline-offset: 3px;
         border-radius: 2px;
       }
@@ -506,45 +1072,151 @@
         font-size: 13px;
       }
 
-      @media (min-width: 801px) {
-        .section {
-          padding-top: 56px;
-          padding-bottom: 56px;
+      .rise {
+        animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .d1 { animation-delay: 0.05s; }
+      .d2 { animation-delay: 0.12s; }
+      .d3 { animation-delay: 0.2s; }
+      .d4 { animation-delay: 0.28s; }
+      .d5 { animation-delay: 0.36s; }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      @media (min-width: 900px) {
+        .rail {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 18px;
         }
 
-        .hero {
-          padding-top: 72px;
-          padding-bottom: 56px;
+        .rail li {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          grid-template-columns: none;
+          padding: 22px 20px 24px;
+          border-radius: 18px;
+          background: rgba(221, 231, 254, 0.04);
+          border: 1px solid rgba(221, 231, 254, 0.12);
+          min-height: 100%;
+        }
+
+        .rail li::before {
+          display: none;
+        }
+
+        .rail li:not(:nth-child(3n))::after {
+          content: "";
+          position: absolute;
+          top: 48px;
+          right: -19px;
+          width: 18px;
+          height: 2px;
+          background: #7dd3fc;
+          z-index: 2;
+        }
+
+        .num {
+          box-shadow: 0 0 22px rgba(125, 211, 252, 0.35);
+        }
+
+        .rail h3 {
+          margin-top: 8px;
         }
       }
 
       @media (max-width: 800px) {
-        .pair,
-        .card-grid {
+        .who-grid,
+        .partner-grid,
+        .feature,
+        .feature.flip,
+        .trust-grid,
+        .voice-pair,
+        .plan-grid,
+        .doc-grid {
           grid-template-columns: 1fr;
+        }
+
+        .feature.flip .feature-copy,
+        .feature.flip .frame {
+          order: 0;
+        }
+
+        .hero-stage {
+          margin-bottom: -48px;
+          perspective: none;
+        }
+
+        .browser {
+          transform: none;
+          animation: none;
+        }
+
+        .plan {
+          padding-top: 88px;
+        }
+      }
+
+      @media (min-width: 801px) {
+        .feature-copy .doc-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (min-width: 641px) and (max-width: 1000px) {
+        .plan-grid,
+        .doc-grid {
+          grid-template-columns: 1fr 1fr;
         }
       }
 
       @media (max-width: 640px) {
-        .step-list li {
-          grid-template-columns: 32px 1fr;
-          gap: 14px;
+        h1 {
+          font-size: clamp(2.55rem, 12vw, 3.3rem);
         }
 
-        .step-list li:not(:last-child)::before {
-          left: 15px;
-          top: 44px;
-        }
-
-        .step-num {
-          width: 32px;
-          height: 32px;
-          font-size: 12px;
-          box-shadow: 0 0 0 5px var(--color-bg);
+        h2,
+        .close h2 {
+          font-size: clamp(2.15rem, 10vw, 2.8rem);
         }
 
         .cta-row .btn {
           width: 100%;
+        }
+
+        .rail li {
+          grid-template-columns: 48px 1fr;
+          gap: 12px;
+        }
+
+        .rail li:not(:last-child)::before {
+          left: 23px;
+          top: 50px;
+        }
+
+        .num {
+          width: 48px;
+          height: 48px;
+          font-size: 16px;
+          box-shadow:
+            0 0 0 5px #071428,
+            0 0 16px rgba(125, 211, 252, 0.35);
+        }
+
+        .site-header .btn {
+          font-size: 13px;
+          padding: 9px 14px;
         }
       }
 
@@ -553,200 +1225,574 @@
           scroll-behavior: auto;
         }
 
+        .rise,
+        .browser {
+          animation: none;
+        }
+
         .btn::before,
-        .header-cta {
+        .card,
+        .frame,
+        .trust-item,
+        .site-header {
           transition: none;
+        }
+
+        .btn-primary:hover::before {
+          transform: skew(30deg);
+        }
+
+        .card:hover,
+        .frame:hover,
+        .trust-item:hover {
+          transform: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .js .reveal {
+          opacity: 0;
+          transform: translateY(28px);
+          transition:
+            opacity 0.7s ease,
+            transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .js .reveal.is-in {
+          opacity: 1;
+          transform: none;
         }
       }
     </style>
   </head>
   <body>
+    <div id="shader-bg" aria-hidden="true"></div>
+    <a class="skip" href="#hero-heading">Skip to content</a>
+
     <header class="site-header">
       <a class="logo-link" href="../" aria-label="Envoy home"></a>
-      <a class="btn btn-primary header-cta" href="https://app.hello-envoy.com">
-        <span>Open Envoy</span>
+      <a class="btn btn-primary" href="https://forms.fillout.com/t/k29bspbPEWus" target="_blank" rel="noopener noreferrer">
+        <span>Join the waitlist</span>
       </a>
     </header>
 
     <main class="page">
-      <section class="section hero">
-        <div class="section-inner">
-          <span class="eyebrow">For wedding planners</span>
-          <h1>Plan every vendor for the wedding — from your own inbox.</h1>
-          <p class="lead">
-            Describe the wedding once. Envoy finds contacts by category, helps you
-            plan in Chat, and drafts outreach you approve and send via Gmail or
-            Outlook. Replies come back to you.
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <span class="eyebrow rise d1">For wedding planners</span>
+          <h1 id="hero-heading" class="rise d2">
+            Say goodbye to your messy inbox<br />
+            and <span class="hello-mark">hello&nbsp;envoy</span>.
+          </h1>
+          <p class="lead rise d3">
+            Every part of every wedding plan, in one place: the project, the budget, the tasks, the inbox, and the contacts. Email from your own Gmail or Outlook. Envoy plans alongside you.
           </p>
-          <div class="cta-row">
+          <div class="cta-row rise d4">
             <a
               class="btn btn-primary btn-large"
               id="search-cta"
-              href="https://app.hello-envoy.com"
+              href="https://forms.fillout.com/t/k29bspbPEWus"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <span>Search contacts free</span>
-            </a>
-            <a class="btn btn-secondary btn-large" href="https://app.hello-envoy.com/login">
-              <span>Sign in with Google or Microsoft</span>
+              <span>Join the waitlist</span>
             </a>
           </div>
+          <p class="fine-print rise d5">
+            Join the waitlist. We'll be in touch when you can start a wedding.
+          </p>
+        </div>
+        <figure class="hero-stage">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <img
+              src="../assets/wedding-planners/mockup-dashboard.png"
+              width="2880"
+              height="2025"
+              alt="Envoy planner dashboard with a morning brief, projects, and the next 12 months of weddings"
+            />
+          </div>
+        </figure>
+      </section>
+      <section class="band band-light band-pad plan" aria-labelledby="plan-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">The whole plan</span>
+            <h2 id="plan-heading">Everything in one plan</h2>
+          </div>
+          <ul class="plan-grid">
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z" /><path d="M15 4v3h3M8 12h8M8 16h6" /></svg>
+              </span>
+              <h3>Project page</h3>
+              <p>Every wedding, documented.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16" /><path d="M8 15v-3M12 15V8M16 15v-5" /></svg>
+              </span>
+              <h3>Budget and ledger</h3>
+              <p>Deposits and payments.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h11M8 12h11M8 18h7" /><path d="m4 6 1 1 2-2M4 12l1 1 2-2" /></svg>
+              </span>
+              <h3>Tasks and timeline</h3>
+              <p>What's due, and the milestones around it.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
+              </span>
+              <h3>Email inbox</h3>
+              <p>Vendor mail, kept on the wedding.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8" /><path d="M20 4v4h-4" /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16" /><path d="M4 20v-4h4" /></svg>
+              </span>
+              <h3>Gmail and Outlook sync</h3>
+              <p>Mail stays in your own inbox.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14v9H9l-4 3v-3H5z" /></svg>
+              </span>
+              <h3>Threads</h3>
+              <p>Kept per wedding and vendor.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z" /><path d="M6 4v14" /></svg>
+              </span>
+              <h3>Contact book</h3>
+              <p>Every vendor, saved once.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 9 18l-5-5" /></svg>
+              </span>
+              <h3>You're in control</h3>
+              <p>You approve every send.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4.1-1.1L19.2 7.8 16.2 4.8 5.1 15.9 4 20z" /><path d="m14.4 6.6 3 3" /></svg>
+              </span>
+              <h3>AI drafting</h3>
+              <p>Drafts in your writing style.</p>
+            </li>
+          </ul>
         </div>
       </section>
-
-      <section class="section" aria-labelledby="who-heading">
-        <div class="section-inner">
-          <div class="pair">
-            <article class="card">
+      <section class="band band-light band-pad who" aria-labelledby="who-heading">
+        <div class="wrap">
+          <div class="who-grid">
+            <article class="card reveal">
               <h2 id="who-heading">Who it's for</h2>
               <p>
-                Independent wedding planners and small studios who coordinate many
-                vendors per couple and already live in email.
+                Independent wedding planners and small studios who coordinate many vendors per couple and already live in email. Each client wedding is its own project. Every email goes out from your own address, and vendors reply to you.
               </p>
             </article>
-            <article class="card">
-              <h3>Who it's not</h3>
+            <article class="card reveal">
+              <h3>What Envoy isn't</h3>
               <p>
-                Not a couple's guest-list, seating-chart, or payments app. Envoy is
-                the project desk for vendor discovery and outreach.
+                Envoy isn't a CRM. It isn't built for capturing leads, tracking inquiries, proposals, contracts, or invoicing. Keep your CRM for winning and booking clients, and once the wedding is booked, Envoy runs the plan.
               </p>
             </article>
           </div>
         </div>
       </section>
-
-      <section class="section" aria-labelledby="how-heading">
-        <div class="section-inner">
-          <span class="eyebrow">The workflow</span>
-          <h2 id="how-heading">How a wedding runs in Envoy</h2>
-          <ol class="step-list">
-            <li>
-              <span class="step-num">1</span>
+      <section class="band band-dark band-pad" aria-labelledby="how-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">The workflow</span>
+            <h2 id="how-heading">From the first note to the day itself</h2>
+          </div>
+          <ol class="rail">
+            <li class="reveal">
+              <span class="num" aria-hidden="true">1</span>
               <div>
-                <h3>Describe the wedding</h3>
+                <h3>Open the wedding</h3>
+                <p>Add a title, description, location, and deadline. Add the couple as people if you like. The project page holds the plan.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="num" aria-hidden="true">2</span>
+              <div>
+                <h3>Write the plan down</h3>
+                <p>Set the budget, and lay out the tasks and milestones. They live on that same wedding.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="num" aria-hidden="true">3</span>
+              <div>
+                <h3>Keep the people</h3>
+                <p>Save vendors in your contact book, and add the ones this wedding needs.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="num" aria-hidden="true">4</span>
+              <div>
+                <h3>Write from your inbox</h3>
                 <p>
-                  Guest count, date or season, location, and the vendors you need —
-                  specificity gets better matches.
+                  Envoy drafts the note. Revise it, attach files, and click <strong>Send</strong> when you're happy with it. Nothing goes out until you send it.
+                </p>
+                <p class="step-aside">You approve every send.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="num" aria-hidden="true">5</span>
+              <div>
+                <h3>Follow the threads</h3>
+                <p>
+                  Replies land in the wedding's <strong>Inbox</strong>. Filter to <strong>Needs attention</strong> or <strong>Received</strong>, and reply from Envoy.
                 </p>
               </div>
             </li>
-            <li>
-              <span class="step-num">2</span>
+            <li class="reveal">
+              <span class="num" aria-hidden="true">6</span>
               <div>
-                <h3>Shortlist contacts</h3>
-                <p>
-                  Envoy groups providers by category. You choose who to contact. No
-                  post-and-wait lead blast.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div>
-                <h3>Create the project</h3>
-                <p>
-                  Title, description, and location in one hub. Add budget and deadline
-                  when you have them.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">4</span>
-              <div>
-                <h3>Plan in Chat</h3>
-                <p>
-                  Refine scope, timeline, and priorities. When you're ready, Envoy
-                  drafts outreach from the project.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">5</span>
-              <div>
-                <h3>Approve &amp; send</h3>
-                <p>
-                  Review every message, revise if needed, then send from your
-                  connected Gmail or Outlook. Threads and replies stay with you.
-                </p>
+                <h3>Stay in sync</h3>
+                <p>The project, the budget, the tasks, and the mail stay together as the wedding moves. Mail still lives in your own Gmail or Outlook.</p>
               </div>
             </li>
           </ol>
         </div>
       </section>
-
-      <section class="section" aria-labelledby="why-heading">
-        <div class="section-inner">
-          <span class="eyebrow">Why it fits</span>
-          <h2 id="why-heading">Why planners use it</h2>
-          <ul class="card-grid">
-            <li class="card">
-              <h3>You pick the shortlist</h3>
-              <p>Reach the vendors you want, not a marketplace auction.</p>
-            </li>
-            <li class="card">
-              <h3>Your inbox, your relationships</h3>
-              <p>Outreach sends as you; vendors reply to you.</p>
-            </li>
-            <li class="card">
-              <h3>One place for the messy middle</h3>
-              <p>
-                Brief, contacts, planning chat, and outreach for the same wedding
-                stay together.
+      <section class="band band-light band-pad" aria-labelledby="project-heading">
+        <div class="wrap">
+          <div class="feature">
+            <div class="feature-copy reveal">
+              <span class="eyebrow">The project page</span>
+              <h2 id="project-heading">Every wedding, documented</h2>
+              <p class="lead">Each client wedding is its own project. The details stay together.</p>
+              <ul class="doc-grid">
+                <li class="reveal">
+                  <h3>Title and description</h3>
+                  <p>What this wedding is.</p>
+                </li>
+                <li class="reveal">
+                  <h3>Location and deadline</h3>
+                  <p>Where it is, and when it is due.</p>
+                </li>
+                <li class="reveal">
+                  <h3>The couple</h3>
+                  <p>Add them as people if you like.</p>
+                </li>
+                <li class="reveal">
+                  <h3>One wedding</h3>
+                  <p>Budget, tasks, and mail live here too.</p>
+                </li>
+              </ul>
+            </div>
+            <figure class="frame reveal">
+              <img
+                src="../assets/wedding-planners/mockup-project.png"
+                width="2372"
+                height="1047"
+                alt="A wedding overview in Envoy, with tasks due today and emails ready for a reply"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="band band-dark band-pad" aria-labelledby="budget-heading">
+        <div class="wrap">
+          <div class="feature">
+            <div class="feature-copy reveal">
+              <h2 id="budget-heading">Know where each wedding's money stands</h2>
+              <p class="lead">Set a budget by category and see what's spent, planned, and left.</p>
+              <ul class="point-list">
+                <li>Track contributions, deposits, and payments.</li>
+                <li>Add notes to any item, and record who paid and who was paid.</li>
+                <li>See where the money goes on a chart.</li>
+                <li>Export a CSV file.</li>
+                <li>Envoy tracks your numbers only. It doesn't move money.</li>
+              </ul>
+            </div>
+            <figure class="frame reveal">
+              <img
+                src="../assets/wedding-planners/mockup-budget.png"
+                width="2372"
+                height="1800"
+                alt="Budget summary and a ledger of deposits and payments for a wedding"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+          <figure class="frame section-shot reveal">
+            <img
+              src="../assets/wedding-planners/mockup-sankey.png"
+              width="2256"
+              height="1414"
+              alt="Sankey chart of a wedding budget, from the couple and parents through categories to spent, planned, and remaining"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+      <section class="band band-light band-pad" aria-labelledby="tasks-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 id="tasks-heading">Tasks and milestones on one calendar for each wedding</h2>
+            <ul class="point-list">
+              <li>See what's due today and this week.</li>
+              <li>Drag a milestone or task on the <strong>Timeline</strong> to change dates.</li>
+              <li>Group tasks under color-coded milestones.</li>
+            </ul>
+          </div>
+          <figure class="frame reveal">
+            <img
+              src="../assets/wedding-planners/mockup-tasks.png"
+              width="2372"
+              height="1800"
+              alt="Timeline of milestones and tasks for a wedding"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+      <section class="band band-dark band-pad" aria-labelledby="email-heading">
+        <div class="wrap">
+          <div class="feature flip">
+            <div class="feature-copy reveal">
+              <h2 id="email-heading">Vendor mail, kept on the wedding</h2>
+              <ul class="point-list">
+                <li>Notes send from your own address, and vendors reply to you.</li>
+                <li>
+                  On each wedding, the <strong>Contacts</strong> tab shows a count when a vendor is waiting on you.
+                </li>
+                <li>You approve every send.</li>
+              </ul>
+            </div>
+            <figure class="frame reveal">
+              <img
+                src="../assets/wedding-planners/mockup-inbox.png"
+                width="2372"
+                height="1800"
+                alt="A wedding inbox with vendor threads and a reply ready to send"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="band band-light band-pad" aria-labelledby="sync-heading">
+        <div class="wrap">
+          <div class="feature workflow">
+            <div class="feature-copy reveal">
+              <span class="workflow-pill">New workflow</span>
+              <h2 id="sync-heading">Mark a thread closed. It stays on the wedding.</h2>
+              <p class="lead">
+                <strong>New Thread</strong> starts a vendor conversation on the wedding.
+                <strong>Mark closed</strong> clears the notification. The thread stays, and so does any draft.
+                <strong>Mark open</strong> puts the notification back.
               </p>
+              <ul class="point-list">
+                <li>Notes go out from your own Gmail or Outlook. You approve every send.</li>
+                <li>Show only threads that still need you. Turn that off, and closed threads stay in the list.</li>
+                <li>Have Envoy remind you about a thread, so you never lose one.</li>
+                <li><strong>Import Thread</strong> searches your mailbox and adds a thread to this wedding. Nothing is sent, and your mailbox doesn't change.</li>
+                <li>Group the inbox by recipient, or leave it as one list.</li>
+              </ul>
+            </div>
+            <div class="shot-stack">
+              <figure class="frame reveal">
+                <img
+                  src="../assets/wedding-planners/mockup-sync.png"
+                  width="1368"
+                  height="438"
+                  alt="A Gmail account connected to Envoy"
+                  loading="lazy"
+                />
+              </figure>
+              <figure class="frame reveal">
+                <img
+                  src="../assets/wedding-planners/mockup-import-thread.png"
+                  width="1408"
+                  height="1440"
+                  alt="Import Thread, searching a Gmail mailbox to add vendor threads to a wedding"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band band-dark band-pad" aria-labelledby="contacts-heading">
+        <div class="wrap">
+          <div class="feature">
+            <div class="feature-copy reveal">
+              <h2 id="contacts-heading">Your vendors, saved once and ready for every wedding</h2>
+              <p class="lead">
+                Your <strong>Contact book</strong> is a list with a card for every vendor: florist, caterer, photographer, venue, etc.
+              </p>
+              <ul class="point-list">
+                <li>Search, filter, and sort.</li>
+                <li>See every wedding a vendor is on.</li>
+                <li>Add a saved vendor to a new wedding in a few clicks.</li>
+                <li>
+                  Add vendors one at a time, from a CSV file, or with <strong>Import from email</strong>. You pick who comes in, and Envoy never changes your Gmail or Outlook contacts.
+                </li>
+              </ul>
+            </div>
+            <figure class="frame reveal">
+              <img
+                src="../assets/wedding-planners/mockup-contact-book.png"
+                width="2372"
+                height="1800"
+                alt="A contact card showing the weddings a vendor is on"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="band band-light band-pad" aria-labelledby="voice-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Your writing style</span>
+            <h2 id="voice-heading">Envoy learns to write like you.</h2>
+            <p class="lead">
+              Envoy learns your writing style from the mail you send, including your sign-off, so every draft sounds like you. Turn it off or reset it anytime.
+            </p>
+          </div>
+          <figure class="voice-stage">
+            <figcaption class="example-flag reveal">Example</figcaption>
+            <div class="voice-pair">
+              <article class="draft reveal">
+                <p class="draft-kicker">Generic draft</p>
+                <p class="draft-subject">Availability for a wedding</p>
+                <p class="draft-body">
+                  Dear florist, I am writing to ask about your availability for a wedding. Please send details when you can.
+                </p>
+                <p class="draft-sign">Thank you.</p>
+              </article>
+              <article class="draft is-yours reveal">
+                <p class="draft-kicker">In your voice</p>
+                <p class="draft-subject">September garden wedding</p>
+                <p class="draft-body">
+                  Hi Bloom, it's Maya. We're planning a September garden wedding and I'd love the 18th if you have it. Thinking loose garden roses, nothing too formal.
+                </p>
+                <p class="draft-sign">Talk soon,<br />Maya</p>
+              </article>
+            </div>
+          </figure>
+        </div>
+      </section>
+      <section class="band band-trust band-pad" aria-labelledby="control-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">AI that works alongside you</span>
+            <h2 id="control-heading">Less typing. More time for your couples.</h2>
+            <p class="lead">
+              Envoy drafts, suggests, and remembers the details of each wedding, so you can focus on the planning. You stay in charge of every email.
+            </p>
+          </div>
+          <ul class="trust-grid">
+            <li class="trust-item reveal">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7.5h12.5V16H4z" />
+                  <path d="m4 8 6.2 4.2L16.5 8" />
+                  <path d="M15.2 16.2 19 12.4l1.4 1.4-3.8 3.8h-1.4z" />
+                </svg>
+              </span>
+              <h3>Drafts for every vendor</h3>
+              <p>Envoy writes a separate first draft for each vendor on a wedding, and a first pass at replies, for you to review.</p>
+            </li>
+            <li class="trust-item reveal">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20 14.5 9.5" />
+                  <path d="m13.2 8.2 2.6-2.6 3.6 3.6-2.6 2.6" />
+                  <path d="M16.5 4.2v2.2M15.4 5.3h2.2" />
+                  <path d="M19.2 8.4v2M18.2 9.4h2" />
+                </svg>
+              </span>
+              <h3>Revisions on request</h3>
+              <p>Tell Envoy what to change in a draft, such as the tone or the length, and undo a rewrite if you prefer the earlier wording.</p>
+            </li>
+            <li class="trust-item reveal">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 6.5h14v9H9l-4 3v-3H5z" />
+                </svg>
+              </span>
+              <h3>A planning partner</h3>
+              <p>Ask Envoy about scope, timing, and priorities for a wedding, and have it save details like the budget and deadline.</p>
+            </li>
+            <li class="trust-item reveal">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="6" />
+                  <path d="m20 20-3.6-3.6" />
+                </svg>
+              </span>
+              <h3>Vendor suggestions</h3>
+              <p>Ask Envoy to suggest vendors near a wedding, a few at a time, and add only the ones you name.</p>
             </li>
           </ul>
+          <p class="ai-approve reveal"><strong>You approve every send.</strong></p>
         </div>
       </section>
 
-      <section class="section center" aria-labelledby="brief-heading">
-        <div class="section-inner">
-          <span class="eyebrow">Example</span>
-          <h2 id="brief-heading">Try a Charleston brief</h2>
-          <blockquote class="brief-panel">
-            <p>
-              Outdoor garden wedding for 120 guests in Charleston this June — need
-              florist, catering, and photography.
-            </p>
-          </blockquote>
-          <ul class="chip-row" aria-label="Launch categories in Charleston">
-            <li>Florist</li>
-            <li>Caterer</li>
-            <li>Photo / video</li>
-            <li>DJ / entertainment</li>
-            <li>Venue-adjacent / rental</li>
-            <li>Wedding planner (Pros)</li>
-          </ul>
-          <p class="fine-print">
-            Envoy works across many vendor types; these are the categories we're
-            seeding first in Charleston.
-          </p>
-        </div>
-      </section>
-
-      <section class="section center" aria-labelledby="control-heading">
-        <div class="section-inner">
-          <span class="eyebrow">Trust</span>
-          <h2 id="control-heading">You're in control</h2>
-          <ul class="card-grid">
-            <li class="quiet-card">Every send requires your approval</li>
-            <li class="quiet-card">Connected mailbox data is excluded from model training</li>
-            <li class="quiet-card">Search contacts on the homepage before you create an account</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section hero closing" aria-labelledby="close-heading">
-        <div class="section-inner">
-          <span class="eyebrow">Charleston</span>
-          <h2 id="close-heading">Soft-launching with Charleston planners first.</h2>
-          <p class="lead">
-            Get started free, or email us if you want to be a design partner.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary btn-large" href="https://app.hello-envoy.com">
-              <span>Open Envoy</span>
+      <section class="band band-dark band-pad" aria-labelledby="partner-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Design partners</span>
+            <h2 id="partner-heading">Who we're looking to partner with</h2>
+          </div>
+          <div class="partner-grid">
+            <article class="card reveal">
+              <h3>Who we partner with</h3>
+              <ul class="partner-list">
+                <li>Independent wedding planners and small planning teams.</li>
+                <li>Planners who run several weddings at once and handle the whole planning arc: vendor coordination, contracts, timelines, follow-ups, and milestones. That means full-service or partial planning more than day-of only.</li>
+                <li>Planners who live in Gmail or Outlook and track tasks and milestones in their own systems today, like templates, spreadsheets, or sticky notes.</li>
+                <li>Planners anywhere. All calls are by video.</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3>What we ask</h3>
+              <p>Light and optional. This is help shaping the product, not homework.</p>
+              <ul class="partner-list">
+                <li>A short kickoff and demo, then a 15 to 30 minute video sync every two weeks.</li>
+                <li>Using Envoy on real weddings: vendor outreach, tasks, milestones, and budget.</li>
+                <li>Honest feedback on calls or through the in-app feedback button.</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3>What partners get</h3>
+              <ul class="partner-list">
+                <li>Early access to Envoy and new features before general release.</li>
+                <li>A direct line to the founder, with feedback that shapes the roadmap. Features like Gmail contact import and project defaults came straight from partner requests.</li>
+                <li>A "What's new in Envoy" update every two weeks.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="cta-row reveal">
+            <a class="btn btn-primary btn-large" href="https://forms.fillout.com/t/k29bspbPEWus" target="_blank" rel="noopener noreferrer">
+              <span>Join the waitlist</span>
             </a>
-            <a class="btn btn-secondary btn-large" href="mailto:contact@hello-envoy.com">
-              <span>Email contact@hello-envoy.com</span>
+          </div>
+        </div>
+      </section>
+      <section class="close" aria-labelledby="close-heading">
+        <div class="close-inner">
+          <h2 id="close-heading" class="rise">Start with your next wedding</h2>
+          <p class="lead rise d2">Tell us what would make Envoy work for your studio.</p>
+          <div class="cta-row rise d3">
+            <a class="btn btn-primary btn-large" href="https://forms.fillout.com/t/k29bspbPEWus" target="_blank" rel="noopener noreferrer">
+              <span>Join the waitlist</span>
             </a>
           </div>
         </div>
@@ -771,20 +1817,38 @@
     </footer>
 
     <script>
+      document.documentElement.classList.add("js");
+
       const header = document.querySelector(".site-header");
-      const searchCta = document.getElementById("search-cta");
+      const onScroll = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
 
-      const headerCtaObserver = new IntersectionObserver(
-        ([entry]) => {
-          header.classList.toggle("is-cta-visible", !entry.isIntersecting);
-        },
-        {
-          threshold: 0,
-          rootMargin: `-${header.offsetHeight}px 0px 0px 0px`,
-        }
-      );
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reveals = document.querySelectorAll(".reveal");
+      if (reduce) {
+        reveals.forEach((el) => el.classList.add("is-in"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+        );
+        reveals.forEach((el) => io.observe(el));
 
-      headerCtaObserver.observe(searchCta);
+        const shader = document.createElement("script");
+        shader.type = "module";
+        shader.src = "../assets/shader-bg.js";
+        document.body.appendChild(shader);
+      }
     </script>
   </body>
 </html>
