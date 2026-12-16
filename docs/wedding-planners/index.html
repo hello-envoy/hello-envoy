@@ -764,45 +764,136 @@
         color: #b9d4ff;
       }
 
+      .voice-stage {
+        margin-top: 8px;
+      }
+
+      .example-flag {
+        display: inline-block;
+        margin: 0 0 14px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 63, 179, 0.28);
+        background: rgba(0, 63, 179, 0.08);
+        color: var(--color-primary);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .voice-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .draft {
+        margin: 0;
+        padding: 22px 22px 26px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(6, 18, 40, 0.08);
+        box-shadow: 0 16px 36px rgba(6, 18, 40, 0.05);
+        color: var(--color-light-muted);
+      }
+
+      .draft.is-yours {
+        background: #fff;
+        border-color: rgba(0, 63, 179, 0.4);
+        box-shadow:
+          0 24px 50px rgba(0, 63, 179, 0.14),
+          0 0 0 1px rgba(0, 63, 179, 0.08);
+        color: var(--color-ink);
+      }
+
+      .draft-kicker {
+        margin: 0 0 14px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-primary);
+      }
+
+      .draft.is-yours .draft-kicker {
+        color: var(--color-primary);
+      }
+
+      .draft-subject {
+        margin: 0 0 12px;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--color-ink);
+      }
+
+      .draft-body,
+      .draft-sign {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.6;
+      }
+
+      .draft-sign {
+        margin-top: 14px;
+      }
+
       .coming {
         background:
-          radial-gradient(520px 280px at 20% 30%, rgba(0, 63, 179, 0.45), transparent 70%),
-          radial-gradient(480px 260px at 80% 70%, rgba(125, 211, 252, 0.16), transparent 70%),
+          radial-gradient(980px 520px at 12% 0%, rgba(125, 211, 252, 0.28), transparent 58%),
+          radial-gradient(860px 480px at 100% 100%, rgba(0, 63, 179, 0.62), transparent 60%),
           #050e1c;
         overflow: hidden;
+        padding-top: clamp(108px, 13vw, 168px);
+        padding-bottom: clamp(108px, 13vw, 168px);
+      }
+
+      .coming .section-head {
+        max-width: 920px;
+      }
+
+      .coming h2 {
+        font-size: clamp(2.6rem, 6.2vw, 4.8rem);
       }
 
       .soon-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 18px;
+        gap: 22px;
       }
 
       .glow {
         position: relative;
-        border-radius: 24px;
+        border-radius: 28px;
         padding: 1px;
         background: linear-gradient(140deg, #7dd3fc, rgba(113, 145, 247, 0.15) 38%, #7191f7 62%, rgba(125, 211, 252, 0.2) 80%, #7dd3fc);
-        box-shadow: 0 0 40px rgba(113, 145, 247, 0.22);
+        box-shadow:
+          0 0 48px rgba(125, 211, 252, 0.28),
+          0 30px 80px rgba(0, 0, 0, 0.28);
         height: 100%;
+        animation: glowpulse 4.8s ease-in-out infinite;
       }
 
       .glow-inner {
         height: 100%;
-        border-radius: 23px;
-        padding: 28px 28px 32px;
-        background: rgba(7, 16, 34, 0.94);
+        border-radius: 27px;
+        padding: clamp(32px, 4vw, 52px);
+        background:
+          radial-gradient(420px 180px at 0% 0%, rgba(125, 211, 252, 0.12), transparent 70%),
+          rgba(7, 16, 34, 0.94);
       }
 
       .soon-pill {
         display: inline-block;
-        margin: 0 0 16px;
-        padding: 5px 11px;
+        margin: 0 0 18px;
+        padding: 7px 14px;
         border-radius: 999px;
-        border: 1px solid rgba(125, 211, 252, 0.55);
-        background: rgba(125, 211, 252, 0.12);
-        color: #c9ebff;
-        font-size: 11px;
+        border: 1px solid rgba(125, 211, 252, 0.7);
+        background: rgba(125, 211, 252, 0.16);
+        color: #e7f6ff;
+        font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
@@ -810,14 +901,29 @@
       }
 
       .glow h3 {
-        margin-bottom: 12px;
+        margin-bottom: 14px;
+        font-size: clamp(1.7rem, 2.5vw, 2.25rem);
       }
 
       .glow p {
         margin: 0;
-        color: var(--color-muted);
-        font-size: 16px;
+        color: var(--color-text);
+        font-size: clamp(1.05rem, 1.5vw, 1.2rem);
         line-height: 1.65;
+      }
+
+      @keyframes glowpulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 36px rgba(125, 211, 252, 0.22),
+            0 30px 80px rgba(0, 0, 0, 0.28);
+        }
+        50% {
+          box-shadow:
+            0 0 72px rgba(125, 211, 252, 0.45),
+            0 30px 80px rgba(0, 0, 0, 0.28);
+        }
       }
 
       .resource-list {
@@ -1020,12 +1126,31 @@
         }
       }
 
+      @media (min-width: 801px) {
+        .trust-grid {
+          grid-template-columns: repeat(6, 1fr);
+        }
+
+        .trust-item {
+          grid-column: span 2;
+        }
+
+        .trust-item:nth-last-child(2):nth-child(3n + 1) {
+          grid-column: 2 / span 2;
+        }
+
+        .trust-item:last-child:nth-child(3n + 2) {
+          grid-column: 4 / span 2;
+        }
+      }
+
       @media (max-width: 800px) {
         .who-grid,
         .feature,
         .feature.flip,
         .soon-grid,
-        .trust-grid {
+        .trust-grid,
+        .voice-pair {
           grid-template-columns: 1fr;
         }
 
@@ -1098,7 +1223,8 @@
         }
 
         .rise,
-        .browser {
+        .browser,
+        .glow {
           animation: none;
         }
 
@@ -1340,6 +1466,39 @@
         </div>
       </section>
 
+      <section class="band band-light band-pad" aria-labelledby="voice-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Your writing style</span>
+            <h2 id="voice-heading">Envoy learns to write like you.</h2>
+            <p class="lead">
+              Envoy learns your writing style from the mail you send, including your sign-off, so every draft sounds like you. Turn it off or reset it anytime.
+            </p>
+          </div>
+          <figure class="voice-stage">
+            <figcaption class="example-flag reveal">Example</figcaption>
+            <div class="voice-pair">
+              <article class="draft reveal">
+                <p class="draft-kicker">Generic draft</p>
+                <p class="draft-subject">Availability for a wedding</p>
+                <p class="draft-body">
+                  Dear florist, I am writing to ask about your availability for a wedding. Please send details when you can.
+                </p>
+                <p class="draft-sign">Thank you.</p>
+              </article>
+              <article class="draft is-yours reveal">
+                <p class="draft-kicker">In your voice</p>
+                <p class="draft-subject">September garden wedding</p>
+                <p class="draft-body">
+                  Hi Bloom, it's Maya. We're planning a September garden wedding and I'd love the 18th if you have it. Thinking loose garden roses, nothing too formal.
+                </p>
+                <p class="draft-sign">Talk soon,<br />Maya</p>
+              </article>
+            </div>
+          </figure>
+        </div>
+      </section>
+
       <section class="band band-trust band-pad" aria-labelledby="control-heading">
         <div class="wrap">
           <div class="section-head reveal">
@@ -1376,16 +1535,6 @@
             <li class="trust-item reveal">
               <span class="trust-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m4 20 4.1-1.1L19.2 7.8 16.2 4.8 5.1 15.9 4 20z" />
-                  <path d="m14.4 6.6 3 3" />
-                </svg>
-              </span>
-              <h3>Your writing style</h3>
-              <p>Envoy can learn how you write, including your sign-off, from mail you send through it, and you can turn that off anytime.</p>
-            </li>
-            <li class="trust-item reveal">
-              <span class="trust-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 6.5h14v9H9l-4 3v-3H5z" />
                 </svg>
               </span>
@@ -1418,6 +1567,35 @@
           <p class="ai-approve reveal"><strong>You approve every send.</strong></p>
         </div>
       </section>
+
+      <!-- COMING SOON START -->
+      <section class="band coming band-pad" aria-labelledby="soon-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Coming soon</span>
+            <h2 id="soon-heading">What we're building next</h2>
+          </div>
+          <div class="soon-grid">
+            <article class="glow reveal">
+              <div class="glow-inner">
+                <span class="soon-pill">Coming soon</span>
+                <h3>One Inbox for every wedding</h3>
+                <p>
+                  See vendor replies from all your weddings in one list, with a suggested wedding for each. Mark threads closed or open, and bring in a wedding's mail from Gmail labels or Outlook folders. Today shows who's waiting on your reply.
+                </p>
+              </div>
+            </article>
+            <article class="glow reveal">
+              <div class="glow-inner">
+                <span class="soon-pill">Coming soon</span>
+                <h3>Emails with more than one person</h3>
+                <p>Cc a venue or a coordinator and keep every branch of the conversation together.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- COMING SOON END -->
 
       <section class="band band-light band-pad" aria-labelledby="budget-heading">
         <div class="wrap">
@@ -1467,35 +1645,6 @@
           </figure>
         </div>
       </section>
-
-      <!-- COMING SOON START -->
-      <section class="band coming band-pad" aria-labelledby="soon-heading">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="eyebrow">Coming soon</span>
-            <h2 id="soon-heading">What we're building next</h2>
-          </div>
-          <div class="soon-grid">
-            <article class="glow reveal">
-              <div class="glow-inner">
-                <span class="soon-pill">Coming soon</span>
-                <h3>One Inbox for every wedding</h3>
-                <p>
-                  See vendor replies from all your weddings in one list, with a suggested wedding for each. Mark threads closed or open, and bring in a wedding's mail from Gmail labels or Outlook folders. Today shows who's waiting on your reply.
-                </p>
-              </div>
-            </article>
-            <article class="glow reveal">
-              <div class="glow-inner">
-                <span class="soon-pill">Coming soon</span>
-                <h3>Emails with more than one person</h3>
-                <p>Cc a venue or a coordinator and keep every branch of the conversation together.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <!-- COMING SOON END -->
 
       <section class="band band-light band-pad" aria-labelledby="learn-heading">
         <div class="wrap">
