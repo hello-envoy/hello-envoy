@@ -452,19 +452,24 @@
 
       .hero h1 {
         font-size: clamp(2.15rem, 4.15vw, 3.55rem);
-        line-height: 1.08;
+        line-height: 1.2;
       }
 
       .hello-mark {
+        display: inline-block;
         white-space: nowrap;
-        background-image: linear-gradient(100deg, #7dd3fc 0%, #9eb6ff 48%, #dde7fe 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
+        padding-bottom: 0.16em;
+        line-height: 1.15;
+        background-image:
+          linear-gradient(100deg, #7dd3fc 0%, #9eb6ff 48%, #dde7fe 100%),
+          linear-gradient(rgba(125, 211, 252, 0.85), rgba(125, 211, 252, 0.85));
+        background-size: 100% calc(100% - 0.14em), 100% 0.07em;
+        background-position: 0 0, 0 100%;
+        background-repeat: no-repeat;
+        -webkit-background-clip: text, border-box;
+        background-clip: text, border-box;
         color: #c5dcff;
         -webkit-text-fill-color: transparent;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
-        border-bottom: 0.08em solid rgba(125, 211, 252, 0.85);
       }
 
       .plan-grid,
@@ -482,7 +487,11 @@
 
       .doc-grid {
         grid-template-columns: repeat(4, 1fr);
-        margin-top: 28px;
+      }
+
+      .feature-copy .doc-grid {
+        grid-template-columns: 1fr;
+        margin-top: 22px;
       }
 
       .plan-tile,
@@ -531,7 +540,7 @@
       }
 
       .section-shot {
-        margin-top: 28px;
+        margin-top: clamp(28px, 5vw, 72px);
       }
 
       .who-grid {
@@ -703,6 +712,42 @@
         grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
         gap: clamp(28px, 5vw, 72px);
         align-items: center;
+      }
+
+      .workflow {
+        align-items: start;
+      }
+
+      .workflow .feature-copy {
+        background: #fff;
+        border: 1px solid rgba(0, 63, 179, 0.22);
+        border-radius: 22px;
+        padding: clamp(22px, 3vw, 36px);
+        box-shadow:
+          0 0 0 6px #dde7fe,
+          0 24px 50px rgba(6, 18, 40, 0.08);
+      }
+
+      .workflow-pill {
+        display: inline-block;
+        margin: 0 0 16px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 63, 179, 0.35);
+        background: #dde7fe;
+        color: #003fb3;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        line-height: 1.4;
+      }
+
+      .shot-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
       }
 
       .feature.flip {
@@ -938,53 +983,6 @@
         margin-top: 14px;
       }
 
-      .resource-list {
-        list-style: none;
-        margin: 8px 0 0;
-        padding: 0;
-        border-top: 1px solid rgba(6, 18, 40, 0.12);
-      }
-
-      .resource-list a {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 22px 4px;
-        border-bottom: 1px solid rgba(6, 18, 40, 0.12);
-        color: var(--color-ink);
-        font-size: clamp(1.15rem, 2vw, 1.45rem);
-        font-weight: 600;
-        letter-spacing: -0.02em;
-        text-decoration: none;
-        line-height: 1.3;
-      }
-
-      .resource-list a::after {
-        content: "";
-        width: 10px;
-        height: 10px;
-        flex: none;
-        border-top: 2px solid var(--color-primary);
-        border-right: 2px solid var(--color-primary);
-        transform: rotate(45deg);
-        transition: transform 0.25s ease;
-      }
-
-      .resource-list a:hover {
-        color: var(--color-primary);
-      }
-
-      .resource-list a:hover::after {
-        transform: translateX(4px) rotate(45deg);
-      }
-
-      .resource-list a:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 4px;
-        border-radius: 4px;
-      }
-
       .close {
         min-height: 100dvh;
         display: flex;
@@ -1170,6 +1168,12 @@
         }
       }
 
+      @media (min-width: 801px) {
+        .feature-copy .doc-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
       @media (min-width: 641px) and (max-width: 1000px) {
         .plan-grid,
         .doc-grid {
@@ -1230,7 +1234,6 @@
         .card,
         .frame,
         .trust-item,
-        .resource-list a::after,
         .site-header {
           transition: none;
         }
@@ -1327,7 +1330,7 @@
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z" /><path d="M15 4v3h3M8 12h8M8 16h6" /></svg>
               </span>
               <h3>Project page</h3>
-              <p>Every detail of the wedding, documented.</p>
+              <p>Every wedding, documented.</p>
             </li>
             <li class="plan-tile reveal">
               <span class="plan-icon" aria-hidden="true">
@@ -1465,38 +1468,40 @@
       </section>
       <section class="band band-light band-pad" aria-labelledby="project-heading">
         <div class="wrap">
-          <div class="section-head reveal">
-            <span class="eyebrow">The project page</span>
-            <h2 id="project-heading">The wedding, documented</h2>
-            <p class="lead">Each client wedding is its own project. The details stay together, and the couple doesn't see the Envoy project.</p>
+          <div class="feature">
+            <div class="feature-copy reveal">
+              <span class="eyebrow">The project page</span>
+              <h2 id="project-heading">Every wedding, documented</h2>
+              <p class="lead">Each client wedding is its own project. The details stay together, and the couple doesn't see the Envoy project.</p>
+              <ul class="doc-grid">
+                <li class="reveal">
+                  <h3>Title and description</h3>
+                  <p>What this wedding is.</p>
+                </li>
+                <li class="reveal">
+                  <h3>Location and deadline</h3>
+                  <p>Where it is, and when it is due.</p>
+                </li>
+                <li class="reveal">
+                  <h3>The couple</h3>
+                  <p>Add them as people if you like.</p>
+                </li>
+                <li class="reveal">
+                  <h3>One wedding</h3>
+                  <p>Budget, tasks, and mail live here too.</p>
+                </li>
+              </ul>
+            </div>
+            <figure class="frame reveal">
+              <img
+                src="../assets/wedding-planners/mockup-project.png"
+                width="2372"
+                height="1047"
+                alt="A wedding overview in Envoy, with tasks due today and emails ready for a reply"
+                loading="lazy"
+              />
+            </figure>
           </div>
-          <ul class="doc-grid">
-            <li class="reveal">
-              <h3>Title and description</h3>
-              <p>What this wedding is.</p>
-            </li>
-            <li class="reveal">
-              <h3>Location and deadline</h3>
-              <p>Where it is, and when it is due.</p>
-            </li>
-            <li class="reveal">
-              <h3>The couple</h3>
-              <p>Add them as people if you like.</p>
-            </li>
-            <li class="reveal">
-              <h3>One wedding</h3>
-              <p>Budget, tasks, and mail live here too.</p>
-            </li>
-          </ul>
-          <figure class="frame section-shot reveal">
-            <img
-              src="../assets/wedding-planners/mockup-project.png"
-              width="2372"
-              height="1047"
-              alt="A wedding overview in Envoy, with tasks due today and emails ready for a reply"
-              loading="lazy"
-            />
-          </figure>
         </div>
       </section>
       <section class="band band-dark band-pad" aria-labelledby="budget-heading">
@@ -1523,6 +1528,15 @@
               />
             </figure>
           </div>
+          <figure class="frame section-shot reveal">
+            <img
+              src="../assets/wedding-planners/mockup-sankey.png"
+              width="2256"
+              height="1414"
+              alt="Sankey chart of a wedding budget, from the couple and parents through categories to spent, planned, and remaining"
+              loading="lazy"
+            />
+          </figure>
         </div>
       </section>
       <section class="band band-light band-pad" aria-labelledby="tasks-heading">
@@ -1573,25 +1587,42 @@
       </section>
       <section class="band band-light band-pad" aria-labelledby="sync-heading">
         <div class="wrap">
-          <div class="feature">
+          <div class="feature workflow">
             <div class="feature-copy reveal">
-              <h2 id="sync-heading">Your mail stays yours. The thread stays on the wedding.</h2>
-              <p class="lead">Connect Gmail or Outlook. Notes go out from your address, and the conversation stays with that wedding and that vendor.</p>
+              <span class="workflow-pill">New workflow</span>
+              <h2 id="sync-heading">Mark a thread closed. It stays on the wedding.</h2>
+              <p class="lead">
+                <strong>New Thread</strong> starts a vendor conversation on the wedding.
+                <strong>Mark closed</strong> clears the notification. The thread stays, and so does any draft.
+                <strong>Mark open</strong> puts the notification back.
+              </p>
               <ul class="point-list">
-                <li>Notes send from your own address, and vendors reply to you.</li>
-                <li>Each thread stays on the wedding.</li>
-                <li>You approve every send.</li>
+                <li>Notes go out from your own Gmail or Outlook. You approve every send.</li>
+                <li>Show only threads that still need you. Turn that off, and closed threads stay in the list.</li>
+                <li><strong>Import Thread</strong> searches your mailbox and adds a thread to this wedding. Nothing is sent, and your mailbox doesn't change.</li>
+                <li>Group the inbox by recipient, or leave it as one list.</li>
               </ul>
             </div>
-            <figure class="frame reveal">
-              <img
-                src="../assets/wedding-planners/mockup-sync.png"
-                width="1368"
-                height="438"
-                alt="A Gmail account connected to Envoy"
-                loading="lazy"
-              />
-            </figure>
+            <div class="shot-stack">
+              <figure class="frame reveal">
+                <img
+                  src="../assets/wedding-planners/mockup-sync.png"
+                  width="1368"
+                  height="438"
+                  alt="A Gmail account connected to Envoy"
+                  loading="lazy"
+                />
+              </figure>
+              <figure class="frame reveal">
+                <img
+                  src="../assets/wedding-planners/mockup-import-thread.png"
+                  width="1408"
+                  height="1440"
+                  alt="Import Thread, searching a Gmail mailbox to add vendor threads to a wedding"
+                  loading="lazy"
+                />
+              </figure>
+            </div>
           </div>
         </div>
       </section>
@@ -1752,28 +1783,6 @@
               <span>Join the waitlist</span>
             </a>
           </div>
-        </div>
-      </section>
-      <section class="band band-light band-pad" aria-labelledby="learn-heading">
-        <div class="wrap">
-          <h2 id="learn-heading" class="reveal">Learn more about how planners use Envoy</h2>
-          <ul class="resource-list">
-            <li class="reveal">
-              <a href="https://docs.hello-envoy.com/resources/envoy-for-wedding-planners">Envoy for Wedding Planners</a>
-            </li>
-            <li class="reveal">
-              <a href="https://docs.hello-envoy.com/resources/manage-multiple-weddings-at-once">Manage Multiple Weddings At Once</a>
-            </li>
-            <li class="reveal">
-              <a href="https://docs.hello-envoy.com/resources/envoy-vs-honeybook">Envoy vs HoneyBook</a>
-            </li>
-            <li class="reveal">
-              <a href="https://docs.hello-envoy.com/resources/envoy-vs-a-spreadsheet">Envoy vs A Spreadsheet</a>
-            </li>
-            <li class="reveal">
-              <a href="https://docs.hello-envoy.com">Help Center</a>
-            </li>
-          </ul>
         </div>
       </section>
       <section class="close" aria-labelledby="close-heading">
