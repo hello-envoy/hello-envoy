@@ -270,8 +270,7 @@
       .band-dark strong,
       .hero strong,
       .close strong,
-      .band-trust strong,
-      .coming strong {
+      .band-trust strong {
         color: #fff;
       }
 
@@ -797,7 +796,7 @@
         margin: 8px 0 0;
         padding: 0;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr 1fr;
         gap: 16px;
       }
 
@@ -827,31 +826,6 @@
         margin: 2px 0 0;
         font-size: 1.22rem;
         line-height: 1.2;
-      }
-
-      .trust-item.is-soon {
-        background: rgba(6, 18, 40, 0.14);
-        border-color: rgba(255, 255, 255, 0.1);
-      }
-
-      .trust-item.is-soon .trust-icon {
-        background: rgba(255, 255, 255, 0.06);
-        color: rgba(255, 255, 255, 0.72);
-      }
-
-      .trust-item.is-soon h3,
-      .trust-item.is-soon p {
-        color: rgba(255, 255, 255, 0.78);
-      }
-
-      .trust-item.is-soon:hover {
-        transform: none;
-        background: rgba(6, 18, 40, 0.18);
-        border-color: rgba(255, 255, 255, 0.16);
-      }
-
-      .trust-item .soon-pill {
-        margin: 0;
       }
 
       .ai-approve {
@@ -962,92 +936,6 @@
 
       .draft-sign {
         margin-top: 14px;
-      }
-
-      .coming {
-        background:
-          radial-gradient(980px 520px at 12% 0%, rgba(125, 211, 252, 0.28), transparent 58%),
-          radial-gradient(860px 480px at 100% 100%, rgba(0, 63, 179, 0.62), transparent 60%),
-          #050e1c;
-        overflow: hidden;
-        padding-top: clamp(108px, 13vw, 168px);
-        padding-bottom: clamp(108px, 13vw, 168px);
-      }
-
-      .coming .section-head {
-        max-width: 920px;
-      }
-
-      .coming h2 {
-        font-size: clamp(2.6rem, 6.2vw, 4.8rem);
-      }
-
-      .soon-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-      }
-
-      .glow {
-        position: relative;
-        border-radius: 28px;
-        padding: 1px;
-        background: linear-gradient(140deg, #7dd3fc, rgba(113, 145, 247, 0.15) 38%, #7191f7 62%, rgba(125, 211, 252, 0.2) 80%, #7dd3fc);
-        box-shadow:
-          0 0 48px rgba(125, 211, 252, 0.28),
-          0 30px 80px rgba(0, 0, 0, 0.28);
-        height: 100%;
-        animation: glowpulse 4.8s ease-in-out infinite;
-      }
-
-      .glow-inner {
-        height: 100%;
-        border-radius: 27px;
-        padding: clamp(32px, 4vw, 52px);
-        background:
-          radial-gradient(420px 180px at 0% 0%, rgba(125, 211, 252, 0.12), transparent 70%),
-          rgba(7, 16, 34, 0.94);
-      }
-
-      .soon-pill {
-        display: inline-block;
-        margin: 0 0 18px;
-        padding: 7px 14px;
-        border-radius: 999px;
-        border: 1px solid rgba(125, 211, 252, 0.7);
-        background: rgba(125, 211, 252, 0.16);
-        color: #e7f6ff;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        line-height: 1.4;
-      }
-
-      .glow h3 {
-        margin-bottom: 14px;
-        font-size: clamp(1.7rem, 2.5vw, 2.25rem);
-      }
-
-      .glow p {
-        margin: 0;
-        color: var(--color-text);
-        font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-        line-height: 1.65;
-      }
-
-      @keyframes glowpulse {
-        0%,
-        100% {
-          box-shadow:
-            0 0 36px rgba(125, 211, 252, 0.22),
-            0 30px 80px rgba(0, 0, 0, 0.28);
-        }
-        50% {
-          box-shadow:
-            0 0 72px rgba(125, 211, 252, 0.45),
-            0 30px 80px rgba(0, 0, 0, 0.28);
-        }
       }
 
       .resource-list {
@@ -1250,30 +1138,11 @@
         }
       }
 
-      @media (min-width: 801px) {
-        .trust-grid {
-          grid-template-columns: repeat(6, 1fr);
-        }
-
-        .trust-item {
-          grid-column: span 2;
-        }
-
-        .trust-item:nth-last-child(2):nth-child(3n + 1) {
-          grid-column: 2 / span 2;
-        }
-
-        .trust-item:last-child:nth-child(3n + 2) {
-          grid-column: 4 / span 2;
-        }
-      }
-
       @media (max-width: 800px) {
         .who-grid,
         .partner-grid,
         .feature,
         .feature.flip,
-        .soon-grid,
         .trust-grid,
         .voice-pair,
         .plan-grid,
@@ -1304,12 +1173,6 @@
       @media (min-width: 641px) and (max-width: 1000px) {
         .plan-grid,
         .doc-grid {
-          grid-template-columns: 1fr 1fr;
-        }
-      }
-
-      @media (min-width: 801px) and (max-width: 1100px) {
-        .soon-grid {
           grid-template-columns: 1fr 1fr;
         }
       }
@@ -1359,8 +1222,7 @@
         }
 
         .rise,
-        .browser,
-        .glow {
+        .browser {
           animation: none;
         }
 
@@ -1536,9 +1398,9 @@
               </p>
             </article>
             <article class="card reveal">
-              <h3>For weddings you've booked</h3>
+              <h3>What Envoy isn't</h3>
               <p>
-                Today Envoy is where you run a wedding that's already booked. The couple doesn't see the Envoy project. Envoy isn't a guest list, seating chart, or registry app. Contracts, invoices, and your client portal can stay in the studio tools you already use, like HoneyBook, Dubsado, or Aisle Planner, while client and new-business tools are still on the way.
+                Envoy isn't a CRM. It isn't built for capturing leads, tracking inquiries, proposals, contracts, or invoicing. Keep your CRM for winning and booking clients, and once the wedding is booked, Envoy runs the plan.
               </p>
             </article>
           </div>
@@ -1630,7 +1492,7 @@
             <img
               src="../assets/wedding-planners/mockup-project.png"
               width="2372"
-              height="1060"
+              height="1047"
               alt="A wedding overview in Envoy, with tasks due today and emails ready for a reply"
               loading="lazy"
             />
@@ -1724,8 +1586,8 @@
             <figure class="frame reveal">
               <img
                 src="../assets/wedding-planners/mockup-sync.png"
-                width="1460"
-                height="470"
+                width="1368"
+                height="438"
                 alt="A Gmail account connected to Envoy"
                 loading="lazy"
               />
@@ -1846,73 +1708,11 @@
               <h3>Vendor suggestions</h3>
               <p>Ask Envoy to suggest vendors near a wedding, a few at a time, and add only the ones you name.</p>
             </li>
-            <li class="trust-item is-soon reveal">
-              <span class="trust-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 7h11M9 12h11M9 17h7" />
-                  <path d="m3.6 7.2 1.1 1.1 2-2.2M3.6 12.2l1.1 1.1 2-2.2" />
-                  <path d="m17.2 15.4.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z" />
-                </svg>
-              </span>
-              <span class="soon-pill">Coming soon</span>
-              <h3>Tasks and insights from vendor emails</h3>
-              <p>Envoy will pull tasks and key details out of vendor emails and keep them with each wedding.</p>
-            </li>
           </ul>
           <p class="ai-approve reveal"><strong>You approve every send.</strong></p>
         </div>
       </section>
 
-      <!-- COMING SOON START -->
-      <section class="band coming band-pad" aria-labelledby="soon-heading">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <span class="eyebrow">Coming soon</span>
-            <h2 id="soon-heading">Coming soon</h2>
-          </div>
-          <div class="soon-grid">
-            <article class="glow reveal">
-              <div class="glow-inner">
-                <span class="soon-pill">Coming soon</span>
-                <h3>One Inbox for every wedding</h3>
-                <p>
-                  See vendor replies from all your weddings in one list, with a suggested wedding for each. Mark threads closed or open, and bring in a wedding's mail from Gmail labels or Outlook folders. Today shows who's waiting on your reply.
-                </p>
-              </div>
-            </article>
-            <article class="glow reveal">
-              <div class="glow-inner">
-                <span class="soon-pill">Coming soon</span>
-                <h3>Emails with more than one person</h3>
-                <p>Cc a venue or a coordinator and keep every branch of the conversation together.</p>
-              </div>
-            </article>
-
-            <article class="glow reveal">
-              <div class="glow-inner">
-                <span class="soon-pill">Coming soon</span>
-                <h3>Insights for each wedding</h3>
-                <p>A view of what matters on the wedding, still on the way.</p>
-              </div>
-            </article>
-            <article class="glow reveal">
-              <div class="glow-inner">
-                <span class="soon-pill">Coming soon</span>
-                <h3>Client and lead management</h3>
-                <p>A place for the clients and leads around the weddings you already run.</p>
-              </div>
-            </article>
-            <article class="glow reveal">
-              <div class="glow-inner">
-                <span class="soon-pill">Coming soon</span>
-                <h3>Winning new business</h3>
-                <p>Tools for finding and winning new clients, on the roadmap.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <!-- COMING SOON END -->
       <section class="band band-dark band-pad" aria-labelledby="partner-heading">
         <div class="wrap">
           <div class="section-head reveal">
