@@ -542,10 +542,65 @@
         padding: 18px 16px 20px;
       }
 
+      .section-shot {
+        margin-top: 28px;
+      }
+
       .who-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 20px;
+      }
+
+      .partner-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .partner-grid .card {
+        color: var(--color-ink);
+        height: 100%;
+      }
+
+      .partner-grid .card h3 {
+        font-size: 1.45rem;
+      }
+
+      .partner-grid .card p {
+        margin: 0 0 12px;
+      }
+
+      .partner-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .partner-list li {
+        position: relative;
+        padding-left: 16px;
+        color: var(--color-light-muted);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .partner-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--color-primary);
+      }
+
+      .partner-grid + .cta-row {
+        margin-top: 28px;
       }
 
       .card {
@@ -1226,6 +1281,7 @@
 
       @media (max-width: 800px) {
         .who-grid,
+        .partner-grid,
         .feature,
         .feature.flip,
         .soon-grid,
@@ -1362,8 +1418,8 @@
 
     <header class="site-header">
       <a class="logo-link" href="../" aria-label="Envoy home"></a>
-      <a class="btn btn-primary" href="https://app.hello-envoy.com">
-        <span>Open Envoy</span>
+      <a class="btn btn-primary" href="https://forms.fillout.com/t/k29bspbPEWus" target="_blank" rel="noopener noreferrer">
+        <span>Join the waitlist</span>
       </a>
     </header>
 
@@ -1382,16 +1438,18 @@
             <a
               class="btn btn-primary btn-large"
               id="search-cta"
-              href="https://app.hello-envoy.com"
+              href="https://forms.fillout.com/t/k29bspbPEWus"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <span>Search contacts free</span>
+              <span>Join the waitlist</span>
             </a>
-            <a class="btn btn-secondary btn-large" href="https://app.hello-envoy.com/login">
-              <span>Sign in with Google or Microsoft</span>
+            <a class="btn btn-secondary btn-large" href="mailto:contact@hello-envoy.com">
+              <span>Email contact@hello-envoy.com</span>
             </a>
           </div>
           <p class="fine-print rise d5">
-            No account needed to search. Sign in with Google or Microsoft when you're ready to start a wedding.
+            Join the waitlist. We'll be in touch when you can start a wedding.
           </p>
         </div>
         <figure class="hero-stage">
@@ -1493,9 +1551,9 @@
               </p>
             </article>
             <article class="card reveal">
-              <h3>What Envoy isn't</h3>
+              <h3>For weddings you've booked</h3>
               <p>
-                Your contracts, invoices, and client portal stay in the studio tools you already use, like HoneyBook, Dubsado, or Aisle Planner. Envoy works alongside them for vendor contacts and email. The couple doesn't see the Envoy project. Envoy isn't a guest list, seating chart, or registry app.
+                Today Envoy is where you run a wedding that's already booked. The couple doesn't see the Envoy project. Envoy isn't a guest list, seating chart, or registry app. Contracts, invoices, and your client portal can stay in the studio tools you already use, like HoneyBook, Dubsado, or Aisle Planner, while client and new-business tools are still on the way.
               </p>
             </article>
           </div>
@@ -1583,6 +1641,15 @@
               <p>Budget, tasks, and mail live here too.</p>
             </li>
           </ul>
+          <figure class="frame section-shot reveal">
+            <img
+              src="../assets/wedding-planners/mockup-project.png"
+              width="2372"
+              height="1060"
+              alt="A wedding overview in Envoy, with tasks due today and emails ready for a reply"
+              loading="lazy"
+            />
+          </figure>
         </div>
       </section>
       <section class="band band-dark band-pad" aria-labelledby="budget-heading">
@@ -1601,10 +1668,10 @@
             </div>
             <figure class="frame reveal">
               <img
-                src="../assets/wedding-planners/budget-summary.png"
-                width="1276"
-                height="750"
-                alt="Budget summary for a wedding"
+                src="../assets/wedding-planners/mockup-budget.png"
+                width="2372"
+                height="1800"
+                alt="Budget summary and a ledger of deposits and payments for a wedding"
                 loading="lazy"
               />
             </figure>
@@ -1623,10 +1690,10 @@
           </div>
           <figure class="frame reveal">
             <img
-              src="../assets/wedding-planners/tasks-timeline.png"
-              width="1660"
-              height="492"
-              alt="Timeline of tasks and milestones for a wedding"
+              src="../assets/wedding-planners/mockup-tasks.png"
+              width="2372"
+              height="1800"
+              alt="Timeline of milestones and tasks for a wedding"
               loading="lazy"
             />
           </figure>
@@ -1647,10 +1714,10 @@
             </div>
             <figure class="frame reveal">
               <img
-                src="../assets/wedding-planners/contacts-waiting-count.png"
-                width="1920"
-                height="1073"
-                alt="The Contacts tab showing a count of vendors waiting on a reply"
+                src="../assets/wedding-planners/mockup-inbox.png"
+                width="2372"
+                height="1800"
+                alt="A wedding inbox with vendor threads and a reply ready to send"
                 loading="lazy"
               />
             </figure>
@@ -1671,10 +1738,10 @@
             </div>
             <figure class="frame reveal">
               <img
-                src="../assets/wedding-planners/outreach-draft.png"
-                width="1280"
-                height="900"
-                alt="An outreach draft to a vendor in Envoy, ready to review and send"
+                src="../assets/wedding-planners/mockup-sync.png"
+                width="1460"
+                height="470"
+                alt="A Gmail account connected to Envoy"
                 loading="lazy"
               />
             </figure>
@@ -1700,9 +1767,9 @@
             </div>
             <figure class="frame reveal">
               <img
-                src="../assets/wedding-planners/contact-book.png"
-                width="899"
-                height="483"
+                src="../assets/wedding-planners/mockup-contact-book.png"
+                width="2372"
+                height="1800"
                 alt="A contact card showing the weddings a vendor is on"
                 loading="lazy"
               />
@@ -1816,7 +1883,7 @@
         <div class="wrap">
           <div class="section-head reveal">
             <span class="eyebrow">Coming soon</span>
-            <h2 id="soon-heading">What we're building next</h2>
+            <h2 id="soon-heading">Coming soon</h2>
           </div>
           <div class="soon-grid">
             <article class="glow reveal">
@@ -1843,10 +1910,65 @@
                 <p>A view of what matters on the wedding, still on the way.</p>
               </div>
             </article>
+            <article class="glow reveal">
+              <div class="glow-inner">
+                <span class="soon-pill">Coming soon</span>
+                <h3>Client and lead management</h3>
+                <p>A place for the clients and leads around the weddings you already run.</p>
+              </div>
+            </article>
+            <article class="glow reveal">
+              <div class="glow-inner">
+                <span class="soon-pill">Coming soon</span>
+                <h3>Winning new business</h3>
+                <p>Tools for finding and winning new clients, on the roadmap.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
       <!-- COMING SOON END -->
+      <section class="band band-dark band-pad" aria-labelledby="partner-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Design partners</span>
+            <h2 id="partner-heading">Who we're looking to partner with</h2>
+          </div>
+          <div class="partner-grid">
+            <article class="card reveal">
+              <h3>Who we partner with</h3>
+              <ul class="partner-list">
+                <li>Independent wedding planners and small planning teams.</li>
+                <li>Planners who run several weddings at once and handle the whole planning arc: vendor coordination, contracts, timelines, follow-ups, and milestones. That means full-service or partial planning more than day-of only.</li>
+                <li>Planners who live in Gmail or Outlook and track tasks and milestones in their own systems today, like templates, spreadsheets, or sticky notes.</li>
+                <li>Planners anywhere. All calls are by video.</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3>What we ask</h3>
+              <p>Light and optional. This is help shaping the product, not homework.</p>
+              <ul class="partner-list">
+                <li>A short kickoff and demo, then a 15 to 30 minute video sync every two weeks.</li>
+                <li>Using Envoy on real weddings: vendor outreach, tasks, milestones, and budget.</li>
+                <li>Honest feedback on calls or through the in-app feedback button.</li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3>What partners get</h3>
+              <ul class="partner-list">
+                <li>Early access to Envoy and new features before general release.</li>
+                <li>A direct line to the founder, with feedback that shapes the roadmap. Features like Gmail contact import and project defaults came straight from partner requests.</li>
+                <li>A "What's new in Envoy" update every two weeks.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="cta-row reveal">
+            <a class="btn btn-primary btn-large" href="https://forms.fillout.com/t/k29bspbPEWus" target="_blank" rel="noopener noreferrer">
+              <span>Join the waitlist</span>
+            </a>
+          </div>
+        </div>
+      </section>
       <section class="band band-light band-pad" aria-labelledby="learn-heading">
         <div class="wrap">
           <h2 id="learn-heading" class="reveal">Learn more about how planners use Envoy</h2>
@@ -1874,8 +1996,8 @@
           <h2 id="close-heading" class="rise">Start with your next wedding</h2>
           <p class="lead rise d2">Tell us what would make Envoy work for your studio.</p>
           <div class="cta-row rise d3">
-            <a class="btn btn-primary btn-large" href="https://app.hello-envoy.com">
-              <span>Search contacts free</span>
+            <a class="btn btn-primary btn-large" href="https://forms.fillout.com/t/k29bspbPEWus" target="_blank" rel="noopener noreferrer">
+              <span>Join the waitlist</span>
             </a>
             <a class="btn btn-secondary btn-large" href="mailto:contact@hello-envoy.com">
               <span>Email contact@hello-envoy.com</span>
