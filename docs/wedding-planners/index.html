@@ -679,9 +679,10 @@
 
       .trust-item {
         display: flex;
-        gap: 14px;
+        flex-direction: column;
         align-items: flex-start;
-        padding: 22px 20px;
+        gap: 12px;
+        padding: 24px 22px 26px;
         border-radius: 18px;
         background: rgba(6, 18, 40, 0.28);
         border: 1px solid rgba(255, 255, 255, 0.18);
@@ -696,6 +697,44 @@
         transform: translateY(-4px);
         background: rgba(6, 18, 40, 0.42);
         border-color: rgba(125, 211, 252, 0.55);
+      }
+
+      .trust-item h3 {
+        margin: 2px 0 0;
+        font-size: 1.22rem;
+        line-height: 1.2;
+      }
+
+      .trust-item.is-soon {
+        background: rgba(6, 18, 40, 0.14);
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .trust-item.is-soon .trust-icon {
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .trust-item.is-soon h3,
+      .trust-item.is-soon p {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .trust-item.is-soon:hover {
+        transform: none;
+        background: rgba(6, 18, 40, 0.18);
+        border-color: rgba(255, 255, 255, 0.16);
+      }
+
+      .trust-item .soon-pill {
+        margin: 0;
+      }
+
+      .ai-approve {
+        margin: 36px auto 0;
+        text-align: center;
+        font-size: clamp(1.08rem, 2vw, 1.28rem);
+        letter-spacing: -0.02em;
       }
 
       .trust-icon {
@@ -1143,10 +1182,10 @@
               <span></span>
             </div>
             <img
-              src="../assets/wedding-planners/dashboard.png"
-              width="1280"
-              height="900"
-              alt="Envoy Dashboard showing recent client weddings"
+              src="../assets/wedding-planners/mockup-dashboard.png"
+              width="2880"
+              height="2025"
+              alt="Envoy planner dashboard with a morning brief, projects, and the next 12 months of weddings"
             />
           </div>
         </figure>
@@ -1304,65 +1343,79 @@
       <section class="band band-trust band-pad" aria-labelledby="control-heading">
         <div class="wrap">
           <div class="section-head reveal">
-            <span class="eyebrow">Trust</span>
-            <h2 id="control-heading">You're in control</h2>
+            <span class="eyebrow">AI that works alongside you</span>
+            <h2 id="control-heading">Less typing. More time for your couples.</h2>
+            <p class="lead">
+              Envoy drafts, suggests, and remembers the details of each wedding, so you can focus on the planning. You stay in charge of every email.
+            </p>
           </div>
           <ul class="trust-grid">
             <li class="trust-item reveal">
               <span class="trust-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5" />
+                  <path d="M4 7.5h12.5V16H4z" />
+                  <path d="m4 8 6.2 4.2L16.5 8" />
+                  <path d="M15.2 16.2 19 12.4l1.4 1.4-3.8 3.8h-1.4z" />
                 </svg>
               </span>
-              <p>Every send needs your approval.</p>
+              <h3>Drafts for every vendor</h3>
+              <p>Envoy writes a separate first draft for each vendor on a wedding, and a first pass at replies, for you to review.</p>
             </li>
             <li class="trust-item reveal">
               <span class="trust-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 6h16v12H4z" />
-                  <path d="m4 7 8 6 8-6" />
+                  <path d="M4 20 14.5 9.5" />
+                  <path d="m13.2 8.2 2.6-2.6 3.6 3.6-2.6 2.6" />
+                  <path d="M16.5 4.2v2.2M15.4 5.3h2.2" />
+                  <path d="M19.2 8.4v2M18.2 9.4h2" />
                 </svg>
               </span>
-              <p>
-                Envoy only keeps email with the vendors on your weddings. Personal emails, like those from family, work, or your bank, stay out of Envoy.
-              </p>
+              <h3>Revisions on request</h3>
+              <p>Tell Envoy what to change in a draft, such as the tone or the length, and undo a rewrite if you prefer the earlier wording.</p>
             </li>
             <li class="trust-item reveal">
               <span class="trust-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3 5 6v6c0 4.2 2.8 7.4 7 9 4.2-1.6 7-4.8 7-9V6l-7-3z" />
+                  <path d="m4 20 4.1-1.1L19.2 7.8 16.2 4.8 5.1 15.9 4 20z" />
+                  <path d="m14.4 6.6 3 3" />
                 </svg>
               </span>
-              <p>Envoy never deletes your email.</p>
+              <h3>Your writing style</h3>
+              <p>Envoy can learn how you write, including your sign-off, from mail you send through it, and you can turn that off anytime.</p>
             </li>
             <li class="trust-item reveal">
               <span class="trust-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
-                  <circle cx="12" cy="12" r="4" />
+                  <path d="M5 6.5h14v9H9l-4 3v-3H5z" />
                 </svg>
               </span>
-              <p>Connected mailbox data is never used to improve Envoy's models.</p>
-            </li>
-            <li class="trust-item reveal">
-              <span class="trust-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3v8" />
-                  <path d="M7.2 6.2a6.5 6.5 0 1 0 9.6 0" />
-                </svg>
-              </span>
-              <p>Disconnect your inbox anytime.</p>
+              <h3>A planning partner</h3>
+              <p>Ask Envoy about scope, timing, and priorities for a wedding, and have it save details like the budget and deadline.</p>
             </li>
             <li class="trust-item reveal">
               <span class="trust-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="6" />
-                  <path d="m20 20-3.5-3.5" />
+                  <path d="m20 20-3.6-3.6" />
                 </svg>
               </span>
-              <p>Search for vendors before you create an account.</p>
+              <h3>Vendor suggestions</h3>
+              <p>Ask Envoy to suggest vendors near a wedding, a few at a time, and add only the ones you name.</p>
+            </li>
+            <li class="trust-item is-soon reveal">
+              <span class="trust-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 7h11M9 12h11M9 17h7" />
+                  <path d="m3.6 7.2 1.1 1.1 2-2.2M3.6 12.2l1.1 1.1 2-2.2" />
+                  <path d="m17.2 15.4.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5z" />
+                </svg>
+              </span>
+              <span class="soon-pill">Coming soon</span>
+              <h3>Tasks and insights from vendor emails</h3>
+              <p>Envoy will pull tasks and key details out of vendor emails and keep them with each wedding.</p>
             </li>
           </ul>
+          <p class="ai-approve reveal"><strong>You approve every send.</strong></p>
         </div>
       </section>
 
