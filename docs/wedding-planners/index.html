@@ -17,36 +17,36 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Describe the wedding once. Envoy finds contacts by category, helps you plan in Chat, and drafts outreach you approve and send via Gmail or Outlook."
+      content="Keep every client wedding's vendors, contacts, budget, and tasks in one place, and email vendors from your own Gmail or Outlook. You approve every send."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hello-envoy.com/wedding-planners" />
     <meta
       property="og:title"
-      content="Envoy for wedding planners — Plan every vendor from your inbox."
+      content="Envoy for Wedding Planners | Vendor Contacts, Email &amp; Budgets"
     />
     <meta
       property="og:description"
-      content="Describe the wedding once. Envoy finds contacts by category, helps you plan in Chat, and drafts outreach you approve and send via Gmail or Outlook."
+      content="Keep every client wedding's vendors, contacts, budget, and tasks in one place, and email vendors from your own Gmail or Outlook. You approve every send."
     />
     <meta property="og:image" content="https://hello-envoy.com/og-image.png" />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
     <meta
       property="og:image:alt"
-      content="Envoy for wedding planners — Plan every vendor from your inbox."
+      content="Envoy for Wedding Planners | Vendor Contacts, Email &amp; Budgets"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Envoy for wedding planners — Plan every vendor from your inbox."
+      content="Envoy for Wedding Planners | Vendor Contacts, Email &amp; Budgets"
     />
     <meta
       name="twitter:description"
-      content="Describe the wedding once. Envoy finds contacts by category, helps you plan in Chat, and drafts outreach you approve and send via Gmail or Outlook."
+      content="Keep every client wedding's vendors, contacts, budget, and tasks in one place, and email vendors from your own Gmail or Outlook. You approve every send."
     />
     <meta name="twitter:image" content="https://hello-envoy.com/og-image.png" />
-    <title>Envoy for wedding planners — Plan every vendor from your inbox.</title>
+    <title>Envoy for Wedding Planners | Vendor Contacts, Email &amp; Budgets</title>
     <link rel="canonical" href="https://hello-envoy.com/wedding-planners" />
 
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -164,6 +164,10 @@
         margin: 0 auto;
       }
 
+      .section-inner.wide {
+        max-width: 1080px;
+      }
+
       .hero {
         padding-top: clamp(72px, 12vw, 120px);
         padding-bottom: clamp(72px, 10vw, 112px);
@@ -191,13 +195,17 @@
 
       h1,
       h2,
-      h3,
-      .brief-panel p {
+      h3 {
         font-family: var(--font-display);
         font-weight: 500;
         letter-spacing: -0.02em;
         line-height: 1.05;
         margin: 0;
+      }
+
+      h1,
+      h2 {
+        text-wrap: balance;
       }
 
       h1 {
@@ -405,42 +413,12 @@
         max-width: 52ch;
       }
 
-      .brief-panel {
-        width: min(100%, 820px);
-        margin: 4px auto 0;
-        padding: clamp(28px, 5vw, 48px);
-        text-align: center;
-        background: var(--color-paper);
-        border: 1px solid var(--color-gold-line);
-        border-radius: calc(var(--radius) + 4px);
-      }
-
-      .brief-panel p {
-        margin: 0;
-        font-size: clamp(1.7rem, 3.2vw, 2.25rem);
-        font-weight: 500;
-        letter-spacing: -0.02em;
-        line-height: 1.25;
-        color: var(--color-ink);
-      }
-
-      .chip-row {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        margin: 28px 0 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .chip-row li {
-        padding: 8px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--color-border);
-        background: var(--color-paper);
-        font-size: 14px;
-        line-height: 1.3;
+      .step-list .step-aside {
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: var(--color-gold);
       }
 
       .fine-print {
@@ -460,6 +438,183 @@
         border-radius: var(--radius);
         font-size: 15px;
         line-height: 1.5;
+      }
+
+      .assurance-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .assurance-grid .quiet-card {
+        text-align: left;
+        padding: 22px 22px 24px;
+        line-height: 1.6;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(28px, 4vw, 52px);
+        align-items: center;
+      }
+
+      .split-steps {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        align-items: start;
+      }
+
+      .split-steps .shot {
+        position: sticky;
+        top: calc(var(--header-h) + 20px);
+      }
+
+      .split .lead {
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .split .step-list {
+        max-width: none;
+      }
+
+      .split-flip .split-copy {
+        order: 2;
+      }
+
+      .split-flip .shot {
+        order: 1;
+      }
+
+      .shot {
+        margin: 0;
+        background: var(--color-paper);
+        border: 1px solid var(--color-border);
+        border-radius: calc(var(--radius) + 4px);
+        overflow: hidden;
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .hero-shot {
+        width: min(1040px, 100%);
+        margin: clamp(40px, 6vw, 64px) auto 0;
+      }
+
+      .section-shot {
+        margin-top: 32px;
+      }
+
+      .stack-copy {
+        max-width: 40rem;
+      }
+
+      .point-list {
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .point-list li {
+        position: relative;
+        padding-left: 20px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--color-muted);
+      }
+
+      .point-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.62em;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--color-gold-line);
+      }
+
+      .lead strong,
+      .point-list strong,
+      .step-list strong,
+      .card strong {
+        color: var(--color-ink);
+        font-weight: 600;
+      }
+
+      .soon-pill {
+        display: inline-block;
+        margin: 0 0 14px;
+        padding: 4px 10px;
+        border: 1px solid var(--color-border);
+        border-radius: 999px;
+        background: var(--color-bg);
+        color: var(--color-gold);
+        font-family: var(--font);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        line-height: 1.4;
+      }
+
+      .coming .card {
+        background: transparent;
+      }
+
+      .coming .card h3 {
+        font-size: 1.4rem;
+      }
+
+      .resource-list {
+        margin: 4px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .resource-list a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 2px;
+        border-bottom: 1px solid var(--color-border);
+        color: var(--color-ink);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+        text-decoration: none;
+      }
+
+      .resource-list a::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        flex: none;
+        border-top: 1.5px solid var(--color-gold-line);
+        border-right: 1.5px solid var(--color-gold-line);
+        transform: rotate(45deg);
+      }
+
+      .resource-list a:hover {
+        color: var(--color-gold);
+      }
+
+      .resource-list a:focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 3px;
+        border-radius: 2px;
       }
 
       .site-footer {
@@ -516,12 +671,29 @@
           padding-top: 72px;
           padding-bottom: 56px;
         }
+
+        .section.feature {
+          padding-top: 72px;
+          padding-bottom: 72px;
+        }
       }
 
       @media (max-width: 800px) {
         .pair,
-        .card-grid {
+        .card-grid,
+        .split,
+        .split-steps,
+        .assurance-grid {
           grid-template-columns: 1fr;
+        }
+
+        .split-steps .shot {
+          position: static;
+        }
+
+        .split-flip .split-copy,
+        .split-flip .shot {
+          order: 0;
         }
       }
 
@@ -569,14 +741,12 @@
     </header>
 
     <main class="page">
-      <section class="section hero">
+      <section class="section hero" aria-labelledby="hero-heading">
         <div class="section-inner">
           <span class="eyebrow">For wedding planners</span>
-          <h1>Plan every vendor for the wedding — from your own inbox.</h1>
+          <h1 id="hero-heading">Run every client wedding's vendors from your own inbox.</h1>
           <p class="lead">
-            Describe the wedding once. Envoy finds contacts by category, helps you
-            plan in Chat, and drafts outreach you approve and send via Gmail or
-            Outlook. Replies come back to you.
+            Keep each wedding's vendors, budget, and tasks together, and email vendors from your own Gmail or Outlook. Envoy drafts each note. You approve every send.
           </p>
           <div class="cta-row">
             <a
@@ -590,7 +760,18 @@
               <span>Sign in with Google or Microsoft</span>
             </a>
           </div>
+          <p class="fine-print">
+            No account needed to search. Sign in with Google or Microsoft when you're ready to start a wedding.
+          </p>
         </div>
+        <figure class="shot hero-shot">
+          <img
+            src="../assets/wedding-planners/dashboard.png"
+            width="1280"
+            height="900"
+            alt="Envoy Dashboard showing recent client weddings"
+          />
+        </figure>
       </section>
 
       <section class="section" aria-labelledby="who-heading">
@@ -599,151 +780,276 @@
             <article class="card">
               <h2 id="who-heading">Who it's for</h2>
               <p>
-                Independent wedding planners and small studios who coordinate many
-                vendors per couple and already live in email.
+                Independent wedding planners and small studios who coordinate many vendors per couple and already live in email. Each client wedding is its own project. Every email goes out from your own address, and vendors reply to you.
               </p>
             </article>
             <article class="card">
-              <h3>Who it's not</h3>
+              <h3>What Envoy isn't</h3>
               <p>
-                Not a couple's guest-list, seating-chart, or payments app. Envoy is
-                the project desk for vendor discovery and outreach.
+                Your contracts, invoices, and client portal stay in the studio tools you already use, like HoneyBook, Dubsado, or Aisle Planner. Envoy works alongside them for vendor contacts and email. The couple doesn't see the Envoy project. Envoy isn't a guest list, seating chart, or registry app.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="how-heading">
-        <div class="section-inner">
-          <span class="eyebrow">The workflow</span>
-          <h2 id="how-heading">How a wedding runs in Envoy</h2>
-          <ol class="step-list">
-            <li>
-              <span class="step-num">1</span>
-              <div>
-                <h3>Describe the wedding</h3>
-                <p>
-                  Guest count, date or season, location, and the vendors you need —
-                  specificity gets better matches.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <div>
-                <h3>Shortlist contacts</h3>
-                <p>
-                  Envoy groups providers by category. You choose who to contact. No
-                  post-and-wait lead blast.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div>
-                <h3>Create the project</h3>
-                <p>
-                  Title, description, and location in one hub. Add budget and deadline
-                  when you have them.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">4</span>
-              <div>
-                <h3>Plan in Chat</h3>
-                <p>
-                  Refine scope, timeline, and priorities. When you're ready, Envoy
-                  drafts outreach from the project.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="step-num">5</span>
-              <div>
-                <h3>Approve &amp; send</h3>
-                <p>
-                  Review every message, revise if needed, then send from your
-                  connected Gmail or Outlook. Threads and replies stay with you.
-                </p>
-              </div>
-            </li>
-          </ol>
+      <section class="section feature" aria-labelledby="how-heading">
+        <div class="section-inner wide">
+          <div class="split split-steps">
+            <div class="split-copy">
+              <span class="eyebrow">The workflow</span>
+              <h2 id="how-heading">From first search to the vendor's reply</h2>
+              <ol class="step-list">
+                <li>
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <div>
+                    <h3>Start the wedding</h3>
+                    <p>
+                      Add a title, description, location, and deadline. Add the couple as people if you like.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <div>
+                    <h3>Find your vendors</h3>
+                    <p>
+                      Search by what you need and where, pick from your contact book, upload a CSV file, or use <strong>Import from email</strong> to choose from your Gmail or Outlook contacts.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <div>
+                    <h3>Plan with Ask Envoy</h3>
+                    <p>
+                      Save details like budget and deadline, get vendor suggestions, and decide who to contact. Envoy suggests up to five at a time and adds only the ones you name.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">4</span>
+                  <div>
+                    <h3>Review and send</h3>
+                    <p>
+                      Envoy drafts a separate note for each vendor. Revise it, attach files, and click <strong>Send</strong> when you're happy with it. Nothing goes out until you send it.
+                    </p>
+                    <p class="step-aside">No post-and-wait lead blast.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">5</span>
+                  <div>
+                    <h3>Follow the replies</h3>
+                    <p>
+                      Vendor replies land in the wedding's <strong>Inbox</strong>. Filter to <strong>Needs attention</strong> or <strong>Received</strong>, and reply from Envoy.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">6</span>
+                  <div>
+                    <h3>Keep the plan on track</h3>
+                    <p>
+                      Tasks, a timeline, and the budget live on the same wedding.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <figure class="shot">
+              <img
+                src="../assets/wedding-planners/outreach-draft.png"
+                width="1280"
+                height="900"
+                alt="An outreach draft to a vendor in Envoy, ready to review and send"
+                loading="lazy"
+              />
+            </figure>
+          </div>
         </div>
       </section>
 
-      <section class="section" aria-labelledby="why-heading">
-        <div class="section-inner">
-          <span class="eyebrow">Why it fits</span>
-          <h2 id="why-heading">Why planners use it</h2>
-          <ul class="card-grid">
-            <li class="card">
-              <h3>You pick the shortlist</h3>
-              <p>Reach the vendors you want, not a marketplace auction.</p>
-            </li>
-            <li class="card">
-              <h3>Your inbox, your relationships</h3>
-              <p>Outreach sends as you; vendors reply to you.</p>
-            </li>
-            <li class="card">
-              <h3>One place for the messy middle</h3>
-              <p>
-                Brief, contacts, planning chat, and outreach for the same wedding
-                stay together.
+      <section class="section feature" aria-labelledby="contacts-heading">
+        <div class="section-inner wide">
+          <div class="split">
+            <div class="split-copy">
+              <h2 id="contacts-heading">Your vendors, saved once and ready for every wedding</h2>
+              <p class="lead">
+                Your <strong>Contact book</strong> is a list with a card for every vendor: florist, caterer, photographer, venue, etc.
               </p>
-            </li>
-          </ul>
+              <ul class="point-list">
+                <li>Search, filter, and sort.</li>
+                <li>See every wedding a vendor is on.</li>
+                <li>Add a saved vendor to a new wedding in a few clicks.</li>
+                <li>
+                  Add vendors one at a time, from a CSV file, or with <strong>Import from email</strong>. You pick who comes in, and Envoy never changes your Gmail or Outlook contacts.
+                </li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img
+                src="../assets/wedding-planners/contact-book.png"
+                width="899"
+                height="483"
+                alt="A contact card showing the weddings a vendor is on"
+                loading="lazy"
+              />
+            </figure>
+          </div>
         </div>
       </section>
 
-      <section class="section center" aria-labelledby="brief-heading">
-        <div class="section-inner">
-          <span class="eyebrow">Example</span>
-          <h2 id="brief-heading">Try a Charleston brief</h2>
-          <blockquote class="brief-panel">
-            <p>
-              Outdoor garden wedding for 120 guests in Charleston this June — need
-              florist, catering, and photography.
-            </p>
-          </blockquote>
-          <ul class="chip-row" aria-label="Launch categories in Charleston">
-            <li>Florist</li>
-            <li>Caterer</li>
-            <li>Photo / video</li>
-            <li>DJ / entertainment</li>
-            <li>Venue-adjacent / rental</li>
-            <li>Wedding planner (Pros)</li>
-          </ul>
-          <p class="fine-print">
-            Envoy works across many vendor types; these are the categories we're
-            seeding first in Charleston.
-          </p>
+      <section class="section feature" aria-labelledby="email-heading">
+        <div class="section-inner wide">
+          <div class="split split-flip">
+            <div class="split-copy">
+              <h2 id="email-heading">Your inbox, your voice, your relationships</h2>
+              <ul class="point-list">
+                <li>Notes send from your own address, and vendors reply to you.</li>
+                <li>
+                  Envoy can learn your writing style from mail you send through it, including your sign-off. You can turn that off or reset it anytime.
+                </li>
+                <li>
+                  On each wedding, the <strong>Contacts</strong> tab shows a count when a vendor is waiting on you.
+                </li>
+                <li>You approve every send.</li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img
+                src="../assets/wedding-planners/contacts-waiting-count.png"
+                width="1920"
+                height="1073"
+                alt="The Contacts tab showing a count of vendors waiting on a reply"
+                loading="lazy"
+              />
+            </figure>
+          </div>
         </div>
       </section>
 
-      <section class="section center" aria-labelledby="control-heading">
+      <section class="section" aria-labelledby="control-heading">
         <div class="section-inner">
           <span class="eyebrow">Trust</span>
           <h2 id="control-heading">You're in control</h2>
-          <ul class="card-grid">
-            <li class="quiet-card">Every send requires your approval</li>
-            <li class="quiet-card">Connected mailbox data is excluded from model training</li>
-            <li class="quiet-card">Search contacts on the homepage before you create an account</li>
+          <ul class="card-grid assurance-grid">
+            <li class="quiet-card">Every send needs your approval.</li>
+            <li class="quiet-card">
+              Envoy only keeps email with the vendors on your weddings. Personal emails, like those from family, work, or your bank, stay out of Envoy.
+            </li>
+            <li class="quiet-card">Envoy never deletes your email.</li>
+            <li class="quiet-card">Connected mailbox data is never used to improve Envoy's models.</li>
+            <li class="quiet-card">Disconnect your inbox anytime.</li>
+            <li class="quiet-card">Search for vendors before you create an account.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section feature" aria-labelledby="budget-heading">
+        <div class="section-inner wide">
+          <div class="split">
+            <div class="split-copy">
+              <h2 id="budget-heading">Know where each wedding's money stands</h2>
+              <p class="lead">Set a budget by category and see what's spent, planned, and left.</p>
+              <ul class="point-list">
+                <li>Track contributions, deposits, and payments.</li>
+                <li>Add notes to any item, and record who paid and who was paid.</li>
+                <li>See where the money goes on a chart.</li>
+                <li>Export a CSV file.</li>
+                <li>Envoy tracks your numbers only. It doesn't move money.</li>
+              </ul>
+            </div>
+            <figure class="shot">
+              <img
+                src="../assets/wedding-planners/budget-summary.png"
+                width="1276"
+                height="750"
+                alt="Budget summary for a wedding"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section feature" aria-labelledby="tasks-heading">
+        <div class="section-inner wide">
+          <div class="stack-copy">
+            <h2 id="tasks-heading">Tasks and milestones on one calendar for each wedding</h2>
+            <ul class="point-list">
+              <li>See what's due today and this week.</li>
+              <li>Drag a milestone or task on the <strong>Timeline</strong> to change dates.</li>
+              <li>Group tasks under color-coded milestones.</li>
+            </ul>
+          </div>
+          <figure class="shot section-shot">
+            <img
+              src="../assets/wedding-planners/tasks-timeline.png"
+              width="1660"
+              height="492"
+              alt="Timeline of tasks and milestones for a wedding"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- COMING SOON START -->
+      <section class="section coming" aria-labelledby="soon-heading">
+        <div class="section-inner">
+          <span class="eyebrow">Coming soon</span>
+          <h2 id="soon-heading">What we're building next</h2>
+          <div class="pair">
+            <article class="card">
+              <span class="soon-pill">Coming soon</span>
+              <h3>One Inbox for every wedding</h3>
+              <p>
+                See vendor replies from all your weddings in one list, with a suggested wedding for each. Mark threads closed or open, and bring in a wedding's mail from Gmail labels or Outlook folders. Today shows who's waiting on your reply.
+              </p>
+            </article>
+            <article class="card">
+              <span class="soon-pill">Coming soon</span>
+              <h3>Emails with more than one person</h3>
+              <p>
+                Cc a venue or a coordinator and keep every branch of the conversation together.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- COMING SOON END -->
+
+      <section class="section" aria-labelledby="learn-heading">
+        <div class="section-inner">
+          <h2 id="learn-heading">Learn more about how planners use Envoy</h2>
+          <ul class="resource-list">
+            <li>
+              <a href="https://docs.hello-envoy.com/resources/envoy-for-wedding-planners">Envoy for Wedding Planners</a>
+            </li>
+            <li>
+              <a href="https://docs.hello-envoy.com/resources/manage-multiple-weddings-at-once">Manage Multiple Weddings At Once</a>
+            </li>
+            <li>
+              <a href="https://docs.hello-envoy.com/resources/envoy-vs-honeybook">Envoy vs HoneyBook</a>
+            </li>
+            <li>
+              <a href="https://docs.hello-envoy.com/resources/envoy-vs-a-spreadsheet">Envoy vs A Spreadsheet</a>
+            </li>
+            <li>
+              <a href="https://docs.hello-envoy.com">Help Center</a>
+            </li>
           </ul>
         </div>
       </section>
 
       <section class="section hero closing" aria-labelledby="close-heading">
         <div class="section-inner">
-          <span class="eyebrow">Charleston</span>
-          <h2 id="close-heading">Soft-launching with Charleston planners first.</h2>
-          <p class="lead">
-            Get started free, or email us if you want to be a design partner.
-          </p>
+          <h2 id="close-heading">Start with your next wedding</h2>
+          <p class="lead">Tell us what would make Envoy work for your studio.</p>
           <div class="cta-row">
             <a class="btn btn-primary btn-large" href="https://app.hello-envoy.com">
-              <span>Open Envoy</span>
+              <span>Search contacts free</span>
             </a>
             <a class="btn btn-secondary btn-large" href="mailto:contact@hello-envoy.com">
               <span>Email contact@hello-envoy.com</span>
