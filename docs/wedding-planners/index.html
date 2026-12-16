@@ -17,36 +17,36 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Keep every client wedding's vendors, contacts, budget, and tasks in one place, and email vendors from your own Gmail or Outlook. You approve every send."
+      content="Keep each wedding's project, budget, tasks, inbox, and contacts in one place, and email from your own Gmail or Outlook. You approve every send."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hello-envoy.com/wedding-planners" />
     <meta
       property="og:title"
-      content="Envoy for Wedding Planners | Vendor Contacts, Email &amp; Budgets"
+      content="Envoy for Wedding Planners | Run Every Wedding in One Place"
     />
     <meta
       property="og:description"
-      content="Keep every client wedding's vendors, contacts, budget, and tasks in one place, and email vendors from your own Gmail or Outlook. You approve every send."
+      content="Keep each wedding's project, budget, tasks, inbox, and contacts in one place, and email from your own Gmail or Outlook. You approve every send."
     />
     <meta property="og:image" content="https://hello-envoy.com/og-image.png" />
     <meta property="og:image:width" content="2400" />
     <meta property="og:image:height" content="1260" />
     <meta
       property="og:image:alt"
-      content="Envoy for Wedding Planners | Vendor Contacts, Email &amp; Budgets"
+      content="Envoy for Wedding Planners | Run Every Wedding in One Place"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Envoy for Wedding Planners | Vendor Contacts, Email &amp; Budgets"
+      content="Envoy for Wedding Planners | Run Every Wedding in One Place"
     />
     <meta
       name="twitter:description"
-      content="Keep every client wedding's vendors, contacts, budget, and tasks in one place, and email vendors from your own Gmail or Outlook. You approve every send."
+      content="Keep each wedding's project, budget, tasks, inbox, and contacts in one place, and email from your own Gmail or Outlook. You approve every send."
     />
     <meta name="twitter:image" content="https://hello-envoy.com/og-image.png" />
-    <title>Envoy for Wedding Planners | Vendor Contacts, Email &amp; Budgets</title>
+    <title>Envoy for Wedding Planners | Run Every Wedding in One Place</title>
     <link rel="canonical" href="https://hello-envoy.com/wedding-planners" />
 
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -458,8 +458,88 @@
         padding: clamp(88px, 11vw, 140px) 0;
       }
 
-      .who {
+      .plan {
         padding-top: clamp(190px, 22vw, 250px);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.15rem, 4.15vw, 3.55rem);
+        line-height: 1.08;
+      }
+
+      .hello-mark {
+        white-space: nowrap;
+        background-image: linear-gradient(100deg, #7dd3fc 0%, #9eb6ff 48%, #dde7fe 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: #c5dcff;
+        -webkit-text-fill-color: transparent;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+        border-bottom: 0.08em solid rgba(125, 211, 252, 0.85);
+      }
+
+      .plan-grid,
+      .doc-grid {
+        list-style: none;
+        margin: 8px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 16px;
+      }
+
+      .plan-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .doc-grid {
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 28px;
+      }
+
+      .plan-tile,
+      .doc-grid li {
+        background: #fff;
+        border: 1px solid rgba(6, 18, 40, 0.06);
+        border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(6, 18, 40, 0.06);
+      }
+
+      .plan-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 22px 20px 24px;
+      }
+
+      .plan-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: rgba(0, 63, 179, 0.08);
+        color: var(--color-primary);
+      }
+
+      .plan-tile h3,
+      .doc-grid h3 {
+        margin: 4px 0 0;
+        font-size: 1.12rem;
+        line-height: 1.2;
+      }
+
+      .plan-tile p,
+      .doc-grid p {
+        margin: 0;
+        color: var(--color-light-muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .doc-grid li {
+        padding: 18px 16px 20px;
       }
 
       .who-grid {
@@ -860,7 +940,7 @@
 
       .soon-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
         gap: 22px;
       }
 
@@ -1150,7 +1230,9 @@
         .feature.flip,
         .soon-grid,
         .trust-grid,
-        .voice-pair {
+        .voice-pair,
+        .plan-grid,
+        .doc-grid {
           grid-template-columns: 1fr;
         }
 
@@ -1169,12 +1251,21 @@
           animation: none;
         }
 
-        .who {
+        .plan {
           padding-top: 88px;
         }
+      }
 
-        .trust-grid {
-          grid-template-columns: 1fr;
+      @media (min-width: 641px) and (max-width: 1000px) {
+        .plan-grid,
+        .doc-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (min-width: 801px) and (max-width: 1100px) {
+        .soon-grid {
+          grid-template-columns: 1fr 1fr;
         }
       }
 
@@ -1280,9 +1371,12 @@
       <section class="hero" aria-labelledby="hero-heading">
         <div class="hero-copy">
           <span class="eyebrow rise d1">For wedding planners</span>
-          <h1 id="hero-heading" class="rise d2">Run every client wedding's vendors from your own inbox.</h1>
+          <h1 id="hero-heading" class="rise d2">
+            Say goodbye to your messy inbox<br />
+            and <span class="hello-mark">hello&nbsp;envoy</span>.
+          </h1>
           <p class="lead rise d3">
-            Keep each wedding's vendors, budget, and tasks together, and email vendors from your own Gmail or Outlook. Envoy drafts each note. You approve every send.
+            Every part of every wedding plan, in one place: the project, the budget, the tasks, the inbox, and the contacts. Email from your own Gmail or Outlook. You approve every send.
           </p>
           <div class="cta-row rise d4">
             <a
@@ -1316,7 +1410,79 @@
           </div>
         </figure>
       </section>
-
+      <section class="band band-light band-pad plan" aria-labelledby="plan-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">The whole plan</span>
+            <h2 id="plan-heading">Everything in one plan</h2>
+          </div>
+          <ul class="plan-grid">
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h9l3 3v13H6z" /><path d="M15 4v3h3M8 12h8M8 16h6" /></svg>
+              </span>
+              <h3>Project page</h3>
+              <p>Every detail of the wedding, documented.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16" /><path d="M8 15v-3M12 15V8M16 15v-5" /></svg>
+              </span>
+              <h3>Budget and ledger</h3>
+              <p>Deposits and payments.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h11M8 12h11M8 18h7" /><path d="m4 6 1 1 2-2M4 12l1 1 2-2" /></svg>
+              </span>
+              <h3>Tasks and timeline</h3>
+              <p>What's due, and the milestones around it.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z" /><path d="m4 7 8 6 8-6" /></svg>
+              </span>
+              <h3>Email inbox</h3>
+              <p>Vendor mail, kept on the wedding.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8" /><path d="M20 4v4h-4" /><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16" /><path d="M4 20v-4h4" /></svg>
+              </span>
+              <h3>Gmail and Outlook sync</h3>
+              <p>Mail stays in your own inbox.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5h14v9H9l-4 3v-3H5z" /></svg>
+              </span>
+              <h3>Threads</h3>
+              <p>Kept per wedding and vendor.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h10a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z" /><path d="M6 4v14" /></svg>
+              </span>
+              <h3>Contact book</h3>
+              <p>Every vendor, saved once.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 9 18l-5-5" /></svg>
+              </span>
+              <h3>You're in control</h3>
+              <p>You approve every send.</p>
+            </li>
+            <li class="plan-tile reveal">
+              <span class="plan-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 4.1-1.1L19.2 7.8 16.2 4.8 5.1 15.9 4 20z" /><path d="m14.4 6.6 3 3" /></svg>
+              </span>
+              <h3>AI drafting</h3>
+              <p>Drafts in your writing style.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
       <section class="band band-light band-pad who" aria-labelledby="who-heading">
         <div class="wrap">
           <div class="who-grid">
@@ -1335,79 +1501,187 @@
           </div>
         </div>
       </section>
-
       <section class="band band-dark band-pad" aria-labelledby="how-heading">
         <div class="wrap">
           <div class="section-head reveal">
             <span class="eyebrow">The workflow</span>
-            <h2 id="how-heading">From first search to the vendor's reply</h2>
+            <h2 id="how-heading">From the first note to the day itself</h2>
           </div>
           <ol class="rail">
             <li class="reveal">
               <span class="num" aria-hidden="true">1</span>
               <div>
-                <h3>Start the wedding</h3>
-                <p>Add a title, description, location, and deadline. Add the couple as people if you like.</p>
+                <h3>Open the wedding</h3>
+                <p>Add a title, description, location, and deadline. Add the couple as people if you like. The project page holds the plan.</p>
               </div>
             </li>
             <li class="reveal">
               <span class="num" aria-hidden="true">2</span>
               <div>
-                <h3>Find your vendors</h3>
-                <p>
-                  Search by what you need and where, pick from your contact book, upload a CSV file, or use <strong>Import from email</strong> to choose from your Gmail or Outlook contacts.
-                </p>
+                <h3>Write the plan down</h3>
+                <p>Set the budget, and lay out the tasks and milestones. They live on that same wedding.</p>
               </div>
             </li>
             <li class="reveal">
               <span class="num" aria-hidden="true">3</span>
               <div>
-                <h3>Plan with Ask Envoy</h3>
-                <p>
-                  Save details like budget and deadline, get vendor suggestions, and decide who to contact. Envoy suggests up to five at a time and adds only the ones you name.
-                </p>
+                <h3>Keep the people</h3>
+                <p>Save vendors in your contact book, and add the ones this wedding needs.</p>
               </div>
             </li>
             <li class="reveal">
               <span class="num" aria-hidden="true">4</span>
               <div>
-                <h3>Review and send</h3>
+                <h3>Write from your inbox</h3>
                 <p>
-                  Envoy drafts a separate note for each vendor. Revise it, attach files, and click <strong>Send</strong> when you're happy with it. Nothing goes out until you send it.
+                  Envoy drafts the note. Revise it, attach files, and click <strong>Send</strong> when you're happy with it. Nothing goes out until you send it.
                 </p>
-                <p class="step-aside">No post-and-wait lead blast.</p>
+                <p class="step-aside">You approve every send.</p>
               </div>
             </li>
             <li class="reveal">
               <span class="num" aria-hidden="true">5</span>
               <div>
-                <h3>Follow the replies</h3>
+                <h3>Follow the threads</h3>
                 <p>
-                  Vendor replies land in the wedding's <strong>Inbox</strong>. Filter to <strong>Needs attention</strong> or <strong>Received</strong>, and reply from Envoy.
+                  Replies land in the wedding's <strong>Inbox</strong>. Filter to <strong>Needs attention</strong> or <strong>Received</strong>, and reply from Envoy.
                 </p>
               </div>
             </li>
             <li class="reveal">
               <span class="num" aria-hidden="true">6</span>
               <div>
-                <h3>Keep the plan on track</h3>
-                <p>Tasks, a timeline, and the budget live on the same wedding.</p>
+                <h3>Stay in sync</h3>
+                <p>The project, the budget, the tasks, and the mail stay together as the wedding moves. Mail still lives in your own Gmail or Outlook.</p>
               </div>
             </li>
           </ol>
-          <figure class="frame shot-follow reveal">
+        </div>
+      </section>
+      <section class="band band-light band-pad" aria-labelledby="project-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">The project page</span>
+            <h2 id="project-heading">The wedding, documented</h2>
+            <p class="lead">Each client wedding is its own project. The details stay together, and the couple doesn't see the Envoy project.</p>
+          </div>
+          <ul class="doc-grid">
+            <li class="reveal">
+              <h3>Title and description</h3>
+              <p>What this wedding is.</p>
+            </li>
+            <li class="reveal">
+              <h3>Location and deadline</h3>
+              <p>Where it is, and when it is due.</p>
+            </li>
+            <li class="reveal">
+              <h3>The couple</h3>
+              <p>Add them as people if you like.</p>
+            </li>
+            <li class="reveal">
+              <h3>One wedding</h3>
+              <p>Budget, tasks, and mail live here too.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="band band-dark band-pad" aria-labelledby="budget-heading">
+        <div class="wrap">
+          <div class="feature">
+            <div class="feature-copy reveal">
+              <h2 id="budget-heading">Know where each wedding's money stands</h2>
+              <p class="lead">Set a budget by category and see what's spent, planned, and left.</p>
+              <ul class="point-list">
+                <li>Track contributions, deposits, and payments.</li>
+                <li>Add notes to any item, and record who paid and who was paid.</li>
+                <li>See where the money goes on a chart.</li>
+                <li>Export a CSV file.</li>
+                <li>Envoy tracks your numbers only. It doesn't move money.</li>
+              </ul>
+            </div>
+            <figure class="frame reveal">
+              <img
+                src="../assets/wedding-planners/budget-summary.png"
+                width="1276"
+                height="750"
+                alt="Budget summary for a wedding"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="band band-light band-pad" aria-labelledby="tasks-heading">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2 id="tasks-heading">Tasks and milestones on one calendar for each wedding</h2>
+            <ul class="point-list">
+              <li>See what's due today and this week.</li>
+              <li>Drag a milestone or task on the <strong>Timeline</strong> to change dates.</li>
+              <li>Group tasks under color-coded milestones.</li>
+            </ul>
+          </div>
+          <figure class="frame reveal">
             <img
-              src="../assets/wedding-planners/outreach-draft.png"
-              width="1280"
-              height="900"
-              alt="An outreach draft to a vendor in Envoy, ready to review and send"
+              src="../assets/wedding-planners/tasks-timeline.png"
+              width="1660"
+              height="492"
+              alt="Timeline of tasks and milestones for a wedding"
               loading="lazy"
             />
           </figure>
         </div>
       </section>
-
-      <section class="band band-light band-pad" aria-labelledby="contacts-heading">
+      <section class="band band-dark band-pad" aria-labelledby="email-heading">
+        <div class="wrap">
+          <div class="feature flip">
+            <div class="feature-copy reveal">
+              <h2 id="email-heading">Vendor mail, kept on the wedding</h2>
+              <ul class="point-list">
+                <li>Notes send from your own address, and vendors reply to you.</li>
+                <li>
+                  On each wedding, the <strong>Contacts</strong> tab shows a count when a vendor is waiting on you.
+                </li>
+                <li>You approve every send.</li>
+              </ul>
+            </div>
+            <figure class="frame reveal">
+              <img
+                src="../assets/wedding-planners/contacts-waiting-count.png"
+                width="1920"
+                height="1073"
+                alt="The Contacts tab showing a count of vendors waiting on a reply"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="band band-light band-pad" aria-labelledby="sync-heading">
+        <div class="wrap">
+          <div class="feature">
+            <div class="feature-copy reveal">
+              <h2 id="sync-heading">Your mail stays yours. The thread stays on the wedding.</h2>
+              <p class="lead">Connect Gmail or Outlook. Notes go out from your address, and the conversation stays with that wedding and that vendor.</p>
+              <ul class="point-list">
+                <li>Notes send from your own address, and vendors reply to you.</li>
+                <li>Each thread stays on the wedding.</li>
+                <li>You approve every send.</li>
+              </ul>
+            </div>
+            <figure class="frame reveal">
+              <img
+                src="../assets/wedding-planners/outreach-draft.png"
+                width="1280"
+                height="900"
+                alt="An outreach draft to a vendor in Envoy, ready to review and send"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="band band-dark band-pad" aria-labelledby="contacts-heading">
         <div class="wrap">
           <div class="feature">
             <div class="feature-copy reveal">
@@ -1436,36 +1710,6 @@
           </div>
         </div>
       </section>
-
-      <section class="band band-dark band-pad" aria-labelledby="email-heading">
-        <div class="wrap">
-          <div class="feature flip">
-            <div class="feature-copy reveal">
-              <h2 id="email-heading">Your inbox, your voice, your relationships</h2>
-              <ul class="point-list">
-                <li>Notes send from your own address, and vendors reply to you.</li>
-                <li>
-                  Envoy can learn your writing style from mail you send through it, including your sign-off. You can turn that off or reset it anytime.
-                </li>
-                <li>
-                  On each wedding, the <strong>Contacts</strong> tab shows a count when a vendor is waiting on you.
-                </li>
-                <li>You approve every send.</li>
-              </ul>
-            </div>
-            <figure class="frame reveal">
-              <img
-                src="../assets/wedding-planners/contacts-waiting-count.png"
-                width="1920"
-                height="1073"
-                alt="The Contacts tab showing a count of vendors waiting on a reply"
-                loading="lazy"
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-
       <section class="band band-light band-pad" aria-labelledby="voice-heading">
         <div class="wrap">
           <div class="section-head reveal">
@@ -1498,7 +1742,6 @@
           </figure>
         </div>
       </section>
-
       <section class="band band-trust band-pad" aria-labelledby="control-heading">
         <div class="wrap">
           <div class="section-head reveal">
@@ -1592,60 +1835,18 @@
                 <p>Cc a venue or a coordinator and keep every branch of the conversation together.</p>
               </div>
             </article>
+
+            <article class="glow reveal">
+              <div class="glow-inner">
+                <span class="soon-pill">Coming soon</span>
+                <h3>Insights for each wedding</h3>
+                <p>A view of what matters on the wedding, still on the way.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
       <!-- COMING SOON END -->
-
-      <section class="band band-light band-pad" aria-labelledby="budget-heading">
-        <div class="wrap">
-          <div class="feature">
-            <div class="feature-copy reveal">
-              <h2 id="budget-heading">Know where each wedding's money stands</h2>
-              <p class="lead">Set a budget by category and see what's spent, planned, and left.</p>
-              <ul class="point-list">
-                <li>Track contributions, deposits, and payments.</li>
-                <li>Add notes to any item, and record who paid and who was paid.</li>
-                <li>See where the money goes on a chart.</li>
-                <li>Export a CSV file.</li>
-                <li>Envoy tracks your numbers only. It doesn't move money.</li>
-              </ul>
-            </div>
-            <figure class="frame reveal">
-              <img
-                src="../assets/wedding-planners/budget-summary.png"
-                width="1276"
-                height="750"
-                alt="Budget summary for a wedding"
-                loading="lazy"
-              />
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="band band-dark band-pad" aria-labelledby="tasks-heading">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <h2 id="tasks-heading">Tasks and milestones on one calendar for each wedding</h2>
-            <ul class="point-list">
-              <li>See what's due today and this week.</li>
-              <li>Drag a milestone or task on the <strong>Timeline</strong> to change dates.</li>
-              <li>Group tasks under color-coded milestones.</li>
-            </ul>
-          </div>
-          <figure class="frame reveal">
-            <img
-              src="../assets/wedding-planners/tasks-timeline.png"
-              width="1660"
-              height="492"
-              alt="Timeline of tasks and milestones for a wedding"
-              loading="lazy"
-            />
-          </figure>
-        </div>
-      </section>
-
       <section class="band band-light band-pad" aria-labelledby="learn-heading">
         <div class="wrap">
           <h2 id="learn-heading" class="reveal">Learn more about how planners use Envoy</h2>
@@ -1668,7 +1869,6 @@
           </ul>
         </div>
       </section>
-
       <section class="close" aria-labelledby="close-heading">
         <div class="close-inner">
           <h2 id="close-heading" class="rise">Start with your next wedding</h2>
